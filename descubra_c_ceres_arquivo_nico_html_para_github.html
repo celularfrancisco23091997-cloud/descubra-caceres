@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descubra Cáceres — Pantanal • Rio Paraguai • MT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useEffect, useMemo, useState, Fragment } = React;
+
+    // =========================================================================
+    // CONSTANTES E CONFIGURAÇÃO INICIAL
+    // =========================================================================
+    const ADMIN_EMAIL = 'juniorfrancisco125@gmail.com';
+    const ADMIN_DEFAULT_PASS = 'Samara23091997';
+    const ADMIN_WHATSAPP_NUMBER = '5565998028380';
+    const PANTANAL_BG_IMAGE =
+      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80';
+    const STORAGE_KEY = 'descubra_caceres_state_v1';
+
+    const TRANSLATIONS = {
+      'pt-BR': {
+        emergency: 'Emergências',
+        adPlans: 'Planos de Anúncios',
+        accessibility: 'Acessibilidade',
+        searchPlaceholder: 'Buscar lugares, restaurantes, hotéis, história, lendas...',
+        newsTitle: 'Notícias e Eventos de Cáceres',
+        attractionsTitle: 'Atrativos e Patrimônios em Destaque',
+        topRated: 'Mais Bem Avaliados',
+        howToGetThere: 'Como Chegar',
+        adminAccess: 'Área do Administrador'
+      },
+      en: {
+        emergency: 'Emergencies',
+        adPlans: 'Ad Plans',
+        accessibility: 'Accessibility',
+        searchPlaceholder: 'Search places, restaurants, hotels, history, legends...',
+        newsTitle: 'Cáceres News & Events',
+        attractionsTitle: 'Featured Attractions & Heritage',
+        topRated: 'Top Rated',
+        howToGetThere: 'How to Get There',
+        adminAccess: 'Admin Area'
+      },
+      es: {
+        emergency: 'Emergencias',
+        adPlans: 'Planes de Anuncios',
+        accessibility: 'Accesibilidad',
+        searchPlaceholder: 'Buscar lugares, restaurantes, hoteles, historia, leyendas...',
+        newsTitle: 'Noticias y Eventos de Cáceres',
+        attractionsTitle: 'Atractivos y Patrimonio Destacado',
+        topRated: 'Mejor Valorados',
+        howToGetThere: 'Cómo Llegar',
+        adminAccess: 'Área de Administrador'
+      }
+    };
+
+    // Ícones SVG leves e auto-contidos (sem depender de bundlers)
+    const IconSvg = ({ name, className = 'w-4 h-4' }) => {
+      const paths = {
+        search: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />,
+        mapPin: <><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 21s-7-5.686-7-12a7 7 0 1114 0c0 6.314-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" strokeWidth="2" /></>,
+        phone: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h2.2a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.25 1.03l-1.5 1.5a14 14 0 006.36 6.36l1.5-1.5a1 1 0 011.03-.25l3.6 1.2a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.7 21 3 14.3 3 6V5z" />,
+        clock: <><circle cx="12" cy="12" r="9" strokeWidth="2" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 7v5l3 2" /></>,
+        star: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11.48 3.5a.56.56 0 011.04 0l2.12 5.11 5.51.44a.56.56 0 01.32.98l-4.2 3.6 1.28 5.38a.56.56 0 01-.84.61L12 16.77l-4.73 2.85a.56.56 0 01-.84-.61l1.28-5.38-4.2-3.6a.56.56 0 01.32-.98l5.51-.44 2.12-5.11z" />,
+        left: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />,
+        right: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />,
+        alert: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v4m0 4h.01M10.29 3.86l-8.48 14.7A1.5 1.5 0 003.11 20.8h17.78a1.5 1.5 0 001.3-2.25l-8.48-14.7a1.5 1.5 0 00-2.6 0z" />,
+        dollar: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 2v20M17 6.5c0-1.9-2-3.5-5-3.5s-5 1.4-5 3.2c0 2 2.2 2.9 5 3.5s5 1.5 5 3.6c0 2-2.2 3.5-5 3.5s-5-1.5-5-3.5" />,
+        a11y: <><circle cx="12" cy="5" r="1.5" fill="currentColor" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M12 8v5l-3 7M12 13l3 7" /></>,
+        menu: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />,
+        x: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />,
+        plus: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 5v14M5 12h14" />,
+        minus: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14" />,
+        contrast: <><circle cx="12" cy="12" r="9" strokeWidth="2" /><path fill="currentColor" d="M12 3a9 9 0 010 18V3z" /></>,
+        globe: <><circle cx="12" cy="12" r="9" strokeWidth="2" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12h18M12 3a14 14 0 000 18M12 3a14 14 0 010 18" /></>,
+        lock: <><rect x="5" y="11" width="14" height="10" rx="2" strokeWidth="2" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 11V7a4 4 0 018 0v4" /></>,
+        logout: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H9m4 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1" />,
+        trash: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />,
+        external: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 3h7v7m0-7L10 14M5 5v14h14" />,
+        book: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z" />,
+        landmark: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 20h18M5 20V10m4 10V10m6 10V10m4 10V10M2 10l10-6 10 6" />,
+        sparkles: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3l1.5 3.5L10 8l-3.5 1.5L5 13l-1.5-3.5L0 8l3.5-1.5L5 3zm13 8l1 2.5L21.5 14.5 19 15.5 18 18l-1-2.5-2.5-1 2.5-1L18 11z" />,
+        compass: <><circle cx="12" cy="12" r="9" strokeWidth="2" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 8l-2 6-6 2 2-6 6-2z" /></>,
+        utensils: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 3v7a2 2 0 002 2h1v9M7 3v9M15 3v18M15 3a4 4 0 014 4v5h-4" />,
+        bed: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 7v11m0-4h18m0-4v8M7 11a2 2 0 100-4 2 2 0 000 4zm4 0h8a2 2 0 012 2v1H11v-3z" />,
+        wrench: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.3 2.3-2.7-2.7 2.6-1.9z" />,
+        news: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" />
+      };
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className={className} aria-hidden="true">
+          {paths[name] || paths.compass}
+        </svg>
+      );
+    };
+
+    const CATEGORIES = [
+      { id: 'history', label: 'História de Cáceres', icon: 'book' },
+      { id: 'heritage', label: 'Patrimônios Históricos', icon: 'landmark' },
+      { id: 'legends', label: 'Lendas e Curiosidades', icon: 'sparkles' },
+      { id: 'places', label: 'Lugares para Visitar', icon: 'compass' },
+      { id: 'food', label: 'Onde Comer e Beber', icon: 'utensils' },
+      { id: 'stay', label: 'Onde Dormir', icon: 'bed' },
+      { id: 'services', label: 'Serviços e Diversos', icon: 'wrench' },
+      { id: 'news', label: 'Notícias e Eventos', icon: 'news' }
+    ];
+
+    const INITIAL_HISTORY = [
+      {
+        id: 'hist-1',
+        period: '1778',
+        title: 'Fundação: Vila Maria do Paraguai',
+        content: 'Fundada em 6 de outubro de 1778 por Luís de Albuquerque de Melo Pereira e Cáceres, a então Vila Maria do Paraguai surgiu como marco estratégico da Coroa Portuguesa na fronteira oeste.',
+        source: 'Arquivo Público de Mato Grosso / IPHAN'
+      },
+      {
+        id: 'hist-2',
+        period: 'Século XIX',
+        title: 'Navegação Fluvial e Ciclos Econômicos',
+        content: 'Com a abertura do Rio Paraguai à navegação internacional, Cáceres consolidou-se como porto comercial de relevância, conectando Mato Grosso ao Prata.',
+        source: 'IBGE / Museu Histórico de Cáceres'
+      },
+      {
+        id: 'hist-3',
+        period: 'Século XX – Atual',
+        title: 'Desenvolvimento Urbano, Cultura e Pantanal',
+        content: 'Cáceres manteve seu acervo arquitetônico, fortaleceu o FIPe e ampliou sua vocação universitária, ambiental e turística às margens do Pantanal.',
+        source: 'Prefeitura Municipal de Cáceres / UNEMAT'
+      }
+    ];
+
+    const INITIAL_LEGENDS = [
+      {
+        id: 'leg-1',
+        title: 'O Minhocão do Rio Paraguai',
+        origin: 'Tradição Ribeirinha Pantaneira',
+        description: 'Relato popular entre pescadores e barqueiros sobre uma criatura gigantesca submersa nas águas profundas e curvas do Rio Paraguai.',
+        source: 'Relatos orais da cultura pantaneira',
+        credit: 'Acervo Cultural Cáceres',
+        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'leg-2',
+        title: 'Luzes da Baía nas Noites de Cheia',
+        origin: 'Folclore Regional',
+        description: 'Histórias contadas por moradores antigos sobre reflexos luminosos sobre as baías alagadas durante o período das cheias.',
+        source: 'Memória Popular de Mato Grosso',
+        credit: 'Registro Comunitário',
+        image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    const INITIAL_NEWS = [
+      {
+        id: 'nw-1',
+        title: 'Temporada de Pesca Esportiva e Turismo no Rio Paraguai',
+        category: 'Turismo',
+        date: '2026',
+        summary: 'Guias, pousadas e marinas preparam roteiros sustentáveis em Cáceres.',
+        content: 'A temporada de turismo náutico e pesca esportiva em Cáceres movimenta a rede hoteleira, restaurantes de peixes regionais e condutores ambientais credenciados.',
+        source: 'Secretaria Municipal de Turismo de Cáceres',
+        image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'nw-2',
+        title: 'Rota do Patrimônio Histórico no Centro de Cáceres',
+        category: 'Cultura',
+        date: '2026',
+        summary: 'Circuito a pé destaca fachadas históricas, praças e memória fronteiriça.',
+        content: 'Visitantes e moradores podem percorrer o conjunto histórico central de Cáceres, conhecendo a Catedral São Luiz, o Marco do Jauru e praças arborizadas.',
+        source: 'IPHAN / Memória Local',
+        image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'nw-3',
+        title: 'Observação de Aves e Biodiversidade no Pantanal Norte',
+        category: 'Meio Ambiente',
+        date: '2026',
+        summary: 'Corredores ecológicos e baías atraem fotógrafos de natureza.',
+        content: 'A região de Cáceres oferece excelentes pontos para avistamento de tuiuiús, araras, jacarés e capivaras.',
+        source: 'Observatório Ambiental',
+        image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    const INITIAL_ITEMS = [
+      {
+        id: 'her-1',
+        type: 'heritage',
+        subCategory: 'Monumento Histórico',
+        name: 'Marco do Jauru',
+        status: 'Preservado',
+        address: 'Centro Histórico, Cáceres - MT',
+        coords: '-16.0764, -57.6811',
+        description: 'Monumento histórico ligado à demarcação de fronteiras no período colonial.',
+        history: 'Símbolo da presença portuguesa e da formação territorial de Mato Grosso.',
+        credit: 'Acervo Histórico de Cáceres',
+        image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'her-2',
+        type: 'heritage',
+        subCategory: 'Arquitetura Religiosa',
+        name: 'Catedral São Luiz de Cáceres',
+        status: 'Existente / Preservado',
+        address: 'Praça Barão do Rio Branco, Centro, Cáceres - MT',
+        coords: '-16.0728, -57.6819',
+        description: 'Principal templo católico do município e referência arquitetônica no centro.',
+        history: 'Marco da vida religiosa e urbana de Cáceres.',
+        credit: 'Registro Arquitetônico',
+        image: 'https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'pl-1',
+        type: 'place',
+        subCategory: 'Praias e Orlas',
+        name: 'Praia do Daveron',
+        isPublic: true,
+        address: 'Margem do Rio Paraguai, Cáceres - MT',
+        coords: '-16.0840, -57.6900',
+        hours: 'Acesso sazonal (período de seca)',
+        description: 'Praia fluvial tradicional às margens do Rio Paraguai muito procurada no lazer local.',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'pl-2',
+        type: 'place',
+        subCategory: 'Orlas',
+        name: 'Orla do Rio Paraguai',
+        isPublic: true,
+        address: 'Av. Sete de Setembro, Cáceres - MT',
+        coords: '-16.0755, -57.6845',
+        hours: '24 horas',
+        description: 'Calçadão e área de contemplação do pôr do sol e do movimento de embarcações.',
+        image: 'https://images.unsplash.com/photo-1499678329028-101435549a4e?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'fd-1',
+        type: 'food',
+        subCategory: 'Peixarias',
+        name: 'Restaurante e Peixaria do Gordinho',
+        address: 'Cáceres - MT (Pendente de verificação)',
+        phone: 'Pendente de verificação',
+        hours: 'Almoço e jantar',
+        description: 'Culinária regional com pratos de peixes do Pantanal.',
+        image: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'st-1',
+        type: 'stay',
+        subCategory: 'Hotéis',
+        name: 'Hotel Gaspar',
+        address: 'Centro, Cáceres - MT',
+        phone: 'Pendente de verificação',
+        hours: 'Recepção 24h',
+        description: 'Hospedagem tradicional na área central de Cáceres.',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'sv-1',
+        type: 'service',
+        subCategory: 'Saúde',
+        name: 'Hospital São Luiz',
+        address: 'Cáceres - MT',
+        phone: 'Pendente de verificação',
+        hours: '24 horas',
+        description: 'Atendimento hospitalar e serviços de saúde.',
+        image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    const INITIAL_EMERGENCIES = [
+      { id: 'em-1', name: 'Polícia Militar', number: '190', desc: 'Ocorrências policiais imediatas' },
+      { id: 'em-2', name: 'SAMU', number: '192', desc: 'Emergências médicas móveis' },
+      { id: 'em-3', name: 'Corpo de Bombeiros', number: '193', desc: 'Incêndios, resgates e salvamentos' },
+      { id: 'em-4', name: 'Polícia Rodoviária Federal', number: '191', desc: 'Rodovias federais' },
+      { id: 'em-5', name: 'Defesa Civil', number: '199', desc: 'Desastres e alertas climáticos' }
+    ];
+
+    const INITIAL_AD_PLANS = [
+      { id: 'plan-basic', name: 'Plano Básico', price30: 149, format: 'Quadrado / Barra', locations: 'Categorias selecionadas', benefits: 'Carrossel até 3 anunciantes.' },
+      { id: 'plan-commercial', name: 'Plano Comercial', price30: 249, format: 'Banner Horizontal', locations: 'Categorias e estabelecimentos', benefits: 'Destaque em subcategorias.' },
+      { id: 'plan-featured', name: 'Plano Destaque', price30: 399, format: 'Barra Destaque', locations: 'Home e notícias', benefits: 'Rotação prioritária.' },
+      { id: 'plan-premium', name: 'Plano Premium', price30: 599, format: 'Adaptável Multi-Área', locations: 'Home, categorias e detalhes', benefits: 'Máxima visibilidade.' }
+    ];
+
+    const INITIAL_ADS = [
+      {
+        id: 'ad-1',
+        title: 'Peixaria e Restaurante do Pantanal — Cáceres MT',
+        plan: 'Plano Destaque',
+        placement: 'standard',
+        mediaType: 'image',
+        format: 'horizontal',
+        status: 'active',
+        startDate: '2026-01-01',
+        endDate: '2026-12-31',
+        image: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80',
+        url: ''
+      },
+      {
+        id: 'ad-2',
+        title: 'Hospedagem e Turismo em Cáceres',
+        plan: 'Plano Premium',
+        placement: 'premium',
+        mediaType: 'image',
+        format: 'horizontal',
+        status: 'active',
+        startDate: '2026-01-01',
+        endDate: '2026-12-31',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',
+        url: ''
+      }
+    ];
+
+    const isAdCurrentlyActive = (ad) => {
+      if (!ad || ad.status === 'suspended' || ad.status === 'rejected') return false;
+      const today = new Date().toISOString().slice(0, 10);
+      if (ad.startDate && today < ad.startDate) return false;
+      if (ad.endDate && today > ad.endDate) return false;
+      return true;
+    };
+
+    const DescubraCaceresLogo = () => (
+      <div className="flex items-center gap-2.5 select-none">
+        <svg viewBox="0 0 64 52" className="w-12 h-10 shrink-0 rounded-xl shadow-sm" aria-hidden="true">
+          <defs>
+            <linearGradient id="pantanalGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1B4D3E" />
+              <stop offset="55%" stopColor="#0F4C81" />
+              <stop offset="100%" stopColor="#CA6702" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="52" rx="12" fill="url(#pantanalGrad)" />
+          <circle cx="49" cy="14" r="5.5" fill="#E9D8A6" />
+          <path d="M12 37 L14.5 19 L17 19 L19.5 37 Z" fill="#E9D8A6" />
+          <path d="M27 37 V23 L31 18 L35 23 V37 Z" fill="#FFFFFF" />
+          <path d="M4 42 Q16 37 32 42 T60 42" fill="none" stroke="#E9D8A6" strokeWidth="2.6" strokeLinecap="round" />
+        </svg>
+        <div className="leading-tight">
+          <div className="font-extrabold text-base sm:text-lg tracking-tight text-white">Descubra Cáceres</div>
+          <div className="text-[10px] text-[#E9D8A6] font-medium hidden sm:block">Pantanal • Rio Paraguai • MT</div>
+        </div>
+      </div>
+    );
+
+    const AdSlot = ({ tier = 'standard', ads = [], onAdvertiseClick, label = 'Espaço Publicitário' }) => {
+      const [slideIdx, setSlideIdx] = useState(0);
+      const pool = useMemo(() => {
+        const activeList = ads.filter(isAdCurrentlyActive);
+        const byTier =
+          tier === 'premium'
+            ? activeList.filter((a) => a.placement === 'premium' || String(a.plan || '').toLowerCase().includes('premium'))
+            : activeList.filter((a) => a.placement !== 'premium' && !String(a.plan || '').toLowerCase().includes('premium'));
+        return (byTier.length ? byTier : tier === 'standard' ? activeList : []).slice(0, 3);
+      }, [ads, tier]);
+
+      useEffect(() => {
+        if (pool.length <= 1) return;
+        const timer = setInterval(() => setSlideIdx((i) => (i + 1) % pool.length), 5000);
+        return () => clearInterval(timer);
+      }, [pool.length]);
+
+      const activeAd = pool[slideIdx % Math.max(pool.length, 1)];
+      if (!activeAd) {
+        return (
+          <button
+            type="button"
+            onClick={onAdvertiseClick}
+            className="my-4 w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border border-dashed border-[#E9D8A6] bg-[#1B4D3E]/5 text-xs text-slate-700 hover:bg-[#1B4D3E]/10"
+          >
+            <span className="truncate font-medium">{label} disponível</span>
+            <span className="shrink-0 font-bold text-[#CA6702]">Anuncie aqui →</span>
+          </button>
+        );
+      }
+
+      return (
+        <div
+          onClick={() => {
+            if (activeAd.url) {
+              const target = /^https?:\/\//i.test(activeAd.url.trim()) ? activeAd.url.trim() : `https://${activeAd.url.trim()}`;
+              window.open(target, '_blank', 'noopener,noreferrer');
+            } else {
+              onAdvertiseClick?.();
+            }
+          }}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') onAdvertiseClick?.();
+          }}
+          className={`my-4 w-full relative rounded-2xl overflow-hidden shadow-md border ${
+            tier === 'premium' ? 'border-[#CA6702] h-28 sm:h-36' : 'border-[#E9D8A6] h-24 sm:h-28'
+          } cursor-pointer group`}
+        >
+          <img src={activeAd.image} alt={activeAd.title} className="w-full h-full object-cover brightness-75 group-hover:scale-105 transition duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1B4D3E]/90 via-[#1B4D3E]/60 to-black/25 flex items-center px-5 text-white">
+            <h4 className="font-bold text-sm sm:text-base truncate">{activeAd.title}</h4>
+          </div>
+        </div>
+      );
+    };
+
+    function App() {
+      const loadSaved = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      };
+      const saved = useMemo(() => loadSaved(), []);
+
+      const [lang, setLang] = useState('pt-BR');
+      const t = TRANSLATIONS[lang] || TRANSLATIONS['pt-BR'];
+
+      const [view, setView] = useState('home');
+      const [activeCategory, setActiveCategory] = useState('places');
+      const [subFilter, setSubFilter] = useState('Todos');
+      const [selectedItem, setSelectedItem] = useState(null);
+      const [searchQuery, setSearchQuery] = useState('');
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [toast, setToast] = useState('');
+
+      const [a11yOpen, setA11yOpen] = useState(false);
+      const [fontScale, setFontScale] = useState(100);
+      const [highContrast, setHighContrast] = useState(false);
+
+      const [items, setItems] = useState(saved?.items || INITIAL_ITEMS);
+      const [historyChapters, setHistoryChapters] = useState(saved?.historyChapters || INITIAL_HISTORY);
+      const [legends, setLegends] = useState(saved?.legends || INITIAL_LEGENDS);
+      const [news, setNews] = useState(saved?.news || INITIAL_NEWS);
+      const [emergencies, setEmergencies] = useState(saved?.emergencies || INITIAL_EMERGENCIES);
+      const [adPlans, setAdPlans] = useState(saved?.adPlans || INITIAL_AD_PLANS);
+      const [ads, setAds] = useState(saved?.ads || INITIAL_ADS);
+      const [reviews, setReviews] = useState(saved?.reviews || []);
+      const [pendingBusinesses, setPendingBusinesses] = useState(saved?.pendingBusinesses || []);
+
+      const [newsIdx, setNewsIdx] = useState(0);
+      const [attrIdx, setAttrIdx] = useState(0);
+      const [ratingValue, setRatingValue] = useState(5);
+      const [ratingComment, setRatingComment] = useState('');
+
+      const [adminLogged, setAdminLogged] = useState(false);
+      const [adminEmail, setAdminEmail] = useState('');
+      const [adminPass, setAdminPass] = useState('');
+      const [adminError, setAdminError] = useState('');
+      const [adminTab, setAdminTab] = useState('catalog');
+
+      const [newItemName, setNewItemName] = useState('');
+      const [newItemType, setNewItemType] = useState('food');
+      const [newItemAddress, setNewItemAddress] = useState('');
+      const [newItemDesc, setNewItemDesc] = useState('');
+
+      const [newAdTitle, setNewAdTitle] = useState('');
+      const [newAdPlan, setNewAdPlan] = useState('Plano Premium');
+      const [newAdUrl, setNewAdUrl] = useState('');
+
+      const [bizForm, setBizForm] = useState({ name: '', owner: '', whatsapp: '', address: '', type: 'food', description: '' });
+
+      useEffect(() => {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({ items, historyChapters, legends, news, emergencies, adPlans, ads, reviews, pendingBusinesses })
+          );
+        } catch (_) {}
+      }, [items, historyChapters, legends, news, emergencies, adPlans, ads, reviews, pendingBusinesses]);
+
+      const showToast = (msg) => {
+        setToast(msg);
+        setTimeout(() => setToast(''), 3000);
+      };
+
+      const attractions = useMemo(() => items.filter((i) => i.type === 'place' || i.type === 'heritage'), [items]);
+      const searchResults = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return [];
+        return items.filter((i) => i.name.toLowerCase().includes(q) || (i.description || '').toLowerCase().includes(q)).slice(0, 6);
+      }, [searchQuery, items]);
+
+      const openMaps = (item) => {
+        const q = item.coords || `${item.name}, Cáceres, Mato Grosso, Brasil`;
+        window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
+      };
+
+      return (
+        <div
+          className={`min-h-screen relative flex flex-col ${highContrast ? 'bg-black text-yellow-200' : 'text-slate-900'}`}
+          style={{ fontSize: `${fontScale}%` }}
+        >
+          <div className="fixed inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: `url(${PANTANAL_BG_IMAGE})` }} />
+          <div className={`fixed inset-0 -z-10 ${highContrast ? 'bg-black/90' : 'bg-[#F4F1EA]/88 backdrop-blur-[2px]'}`} />
+
+          {toast && (
+            <div className="fixed bottom-5 right-5 z-50 bg-[#1B4D3E] text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-bold border border-[#E9D8A6]">
+              {toast}
+            </div>
+          )}
+
+          <header className="sticky top-0 z-40 bg-[#1B4D3E]/95 backdrop-blur border-b border-[#E9D8A6]/40 shadow-lg">
+            <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+              <button type="button" onClick={() => { setView('home'); setSearchQuery(''); }} className="text-left">
+                <DescubraCaceresLogo />
+              </button>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => setView('emergencies')} className="px-3 py-2 rounded-xl bg-red-600 text-white text-xs font-extrabold flex items-center gap-1.5">
+                  <IconSvg name="alert" /><span>{t.emergency}</span>
+                </button>
+                <button type="button" onClick={() => setView('advertise')} className="px-3 py-2 rounded-xl bg-[#CA6702] text-white text-xs font-extrabold flex items-center gap-1.5">
+                  <IconSvg name="dollar" /><span className="hidden sm:inline">{t.adPlans}</span>
+                </button>
+                <button type="button" onClick={() => setA11yOpen((o) => !o)} className="p-2 rounded-xl bg-white/10 text-[#E9D8A6]" aria-label={t.accessibility}>
+                  <IconSvg name="a11y" className="w-5 h-5" />
+                </button>
+                <button type="button" onClick={() => setMobileMenuOpen((o) => !o)} className="p-2 rounded-xl bg-white/10 text-white md:hidden" aria-label="Menu">
+                  <IconSvg name={mobileMenuOpen ? 'x' : 'menu'} className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            {mobileMenuOpen && (
+              <div className="md:hidden bg-[#143b2f] border-t border-[#E9D8A6]/20 px-4 py-3 flex flex-wrap gap-2">
+                {CATEGORIES.map((c) => (
+                  <button key={c.id} type="button" onClick={() => { setActiveCategory(c.id); setSubFilter('Todos'); setView('category'); setMobileMenuOpen(false); }} className="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-semibold">
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </header>
+
+          {a11yOpen && (
+            <div className="max-w-7xl w-full mx-auto px-4 mt-3">
+              <div className="bg-white rounded-2xl p-4 shadow border border-[#E9D8A6] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold">Fonte ({fontScale}%):</span>
+                  <button type="button" onClick={() => setFontScale((s) => Math.max(85, s - 10))} className="p-1.5 rounded-lg border"><IconSvg name="minus" /></button>
+                  <button type="button" onClick={() => setFontScale((s) => Math.min(130, s + 10))} className="p-1.5 rounded-lg border"><IconSvg name="plus" /></button>
+                </div>
+                <button type="button" onClick={() => setHighContrast((h) => !h)} className="px-3 py-1.5 rounded-lg border font-bold flex items-center gap-1.5">
+                  <IconSvg name="contrast" /><span>Alto Contraste</span>
+                </button>
+                <div className="flex items-center gap-1.5">
+                  <IconSvg name="globe" className="text-[#0F4C81]" />
+                  {['pt-BR', 'en', 'es'].map((code) => (
+                    <button key={code} type="button" onClick={() => setLang(code)} className={`px-2.5 py-1 rounded-lg font-bold ${lang === code ? 'bg-[#1B4D3E] text-white' : 'bg-slate-100'}`}>
+                      {code.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+            {view === 'home' && (
+              <>
+                <section className="relative">
+                  <div className="flex items-center bg-white rounded-2xl shadow-md border border-[#E9D8A6] px-4 py-3 gap-3">
+                    <IconSvg name="search" className="w-5 h-5 text-[#1B4D3E] shrink-0" />
+                    <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={t.searchPlaceholder} className="w-full text-sm outline-none bg-transparent" />
+                  </div>
+                  {searchResults.length > 0 && (
+                    <div className="absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-[#E9D8A6] z-30 overflow-hidden">
+                      {searchResults.map((s) => (
+                        <button key={s.id} type="button" onClick={() => { setSelectedItem(s); setView('detail'); setSearchQuery(''); }} className="w-full text-left px-4 py-3 hover:bg-emerald-50 flex items-center justify-between text-sm border-b last:border-b-0">
+                          <span className="font-bold text-[#1B4D3E]">{s.name}</span>
+                          <span className="text-xs text-slate-500">{s.subCategory}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </section>
+
+                <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {CATEGORIES.map((cat) => (
+                    <button key={cat.id} type="button" onClick={() => { setActiveCategory(cat.id); setSubFilter('Todos'); setView('category'); }} className="min-h-[88px] p-4 rounded-2xl bg-white/95 hover:bg-white border border-[#E9D8A6] shadow-sm flex flex-col items-center justify-center text-center gap-2">
+                      <IconSvg name={cat.icon} className="w-6 h-6 text-[#1B4D3E]" />
+                      <span className="text-xs sm:text-sm font-bold text-[#1B4D3E]">{cat.label}</span>
+                    </button>
+                  ))}
+                </section>
+
+                <AdSlot tier="premium" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Espaço Premium Principal" />
+
+                <section className="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border border-[#E9D8A6] space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-[#1B4D3E]">{t.newsTitle}</h2>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={() => setNewsIdx((i) => (i - 1 + news.length) % news.length)} className="p-2 rounded-xl border"><IconSvg name="left" /></button>
+                      <button type="button" onClick={() => setNewsIdx((i) => (i + 1) % news.length)} className="p-2 rounded-xl border"><IconSvg name="right" /></button>
+                    </div>
+                  </div>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {news.slice(0, 3).map((n) => (
+                      <article key={n.id} className="rounded-2xl overflow-hidden border bg-slate-50 flex flex-col">
+                        <img src={n.image} alt={n.title} className="h-40 w-full object-cover" />
+                        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                          <div>
+                            <span className="text-[10px] font-bold uppercase text-[#CA6702]">{n.category} • {n.date}</span>
+                            <h3 className="font-bold text-sm text-[#1B4D3E] mt-1">{n.title}</h3>
+                            <p className="text-xs text-slate-600 mt-1 line-clamp-2">{n.summary}</p>
+                          </div>
+                          <button type="button" onClick={() => { setSelectedItem({ ...n, detailKind: 'news' }); setView('detail'); }} className="text-left text-xs font-bold text-[#0F4C81] hover:underline">
+                            Ler completo
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+
+                {attractions.length > 0 && (() => {
+                  const cur = attractions[attrIdx % attractions.length];
+                  return (
+                    <section className="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border border-[#E9D8A6] space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h2 className="text-lg sm:text-xl font-extrabold text-[#1B4D3E]">{t.attractionsTitle}</h2>
+                        <div className="flex gap-2">
+                          <button type="button" onClick={() => setAttrIdx((i) => (i - 1 + attractions.length) % attractions.length)} className="p-2 rounded-xl border"><IconSvg name="left" /></button>
+                          <button type="button" onClick={() => setAttrIdx((i) => (i + 1) % attractions.length)} className="p-2 rounded-xl border"><IconSvg name="right" /></button>
+                        </div>
+                      </div>
+                      <div className="grid md:grid-cols-2 gap-5 items-center bg-slate-50 rounded-2xl p-4 border">
+                        <img src={cur.image} alt={cur.name} className="w-full h-56 object-cover rounded-xl" />
+                        <div className="space-y-3">
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-[#1B4D3E]">{cur.subCategory}</span>
+                          <h3 className="text-xl font-extrabold text-[#1B4D3E]">{cur.name}</h3>
+                          <p className="text-sm text-slate-700">{cur.description}</p>
+                          <div className="flex flex-wrap gap-2">
+                            <button type="button" onClick={() => { setSelectedItem(cur); setView('detail'); }} className="px-4 py-2 rounded-xl bg-[#1B4D3E] text-white text-xs font-bold">Ver Detalhes</button>
+                            <button type="button" onClick={() => openMaps(cur)} className="px-4 py-2 rounded-xl bg-[#0F4C81] text-white text-xs font-bold flex items-center gap-1.5">
+                              <IconSvg name="mapPin" /><span>{t.howToGetThere}</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  );
+                })()}
+
+                <AdSlot tier="standard" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Patrocínio Local" />
+              </>
+            )}
+
+            {view === 'category' && (
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <button type="button" onClick={() => setView('home')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border text-xs font-bold">
+                    <IconSvg name="left" /><span>Início</span>
+                  </button>
+                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#1B4D3E]">{CATEGORIES.find((c) => c.id === activeCategory)?.label}</h1>
+                </div>
+
+                {activeCategory === 'history' && (
+                  <div className="space-y-4">
+                    {historyChapters.map((ch) => (
+                      <article key={ch.id} className="bg-white rounded-2xl p-6 shadow border border-[#E9D8A6] space-y-2">
+                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-[#1B4D3E]">{ch.period}</span>
+                        <h2 className="text-xl font-extrabold text-[#1B4D3E]">{ch.title}</h2>
+                        <p className="text-sm text-slate-700">{ch.content}</p>
+                        <p className="text-xs text-slate-500">Fonte: {ch.source}</p>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                {activeCategory === 'legends' && (
+                  <div className="grid md:grid-cols-2 gap-5">
+                    {legends.map((leg) => (
+                      <article key={leg.id} className="bg-white rounded-2xl overflow-hidden shadow border border-[#E9D8A6]">
+                        <img src={leg.image} alt={leg.title} className="h-48 w-full object-cover" />
+                        <div className="p-5 space-y-2">
+                          <span className="text-[11px] font-bold text-[#CA6702]">{leg.origin}</span>
+                          <h2 className="text-lg font-extrabold text-[#1B4D3E]">{leg.title}</h2>
+                          <p className="text-sm text-slate-700">{leg.description}</p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                {activeCategory === 'news' && (
+                  <div className="grid md:grid-cols-2 gap-5">
+                    {news.map((n) => (
+                      <article key={n.id} className="bg-white rounded-2xl overflow-hidden shadow border border-[#E9D8A6]">
+                        <img src={n.image} alt={n.title} className="h-48 w-full object-cover" />
+                        <div className="p-5 space-y-2">
+                          <span className="text-xs font-bold text-[#0F4C81]">{n.category} • {n.date}</span>
+                          <h2 className="text-lg font-extrabold text-[#1B4D3E]">{n.title}</h2>
+                          <p className="text-sm text-slate-700">{n.content}</p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                {!['history', 'legends', 'news'].includes(activeCategory) && (
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {items.filter((i) => i.type === activeCategory).map((it) => (
+                      <article key={it.id} className="bg-white rounded-2xl overflow-hidden shadow border border-[#E9D8A6] flex flex-col justify-between">
+                        <div>
+                          <img src={it.image} alt={it.name} className="h-44 w-full object-cover" />
+                          <div className="p-4 space-y-1.5">
+                            <span className="text-[11px] font-bold text-[#CA6702]">{it.subCategory}</span>
+                            <h3 className="font-bold text-base text-[#1B4D3E]">{it.name}</h3>
+                            <p className="text-xs text-slate-600 line-clamp-2">{it.description}</p>
+                            <p className="text-[11px] text-slate-500">{it.address}</p>
+                          </div>
+                        </div>
+                        <div className="px-4 pb-4 flex gap-2">
+                          <button type="button" onClick={() => { setSelectedItem(it); setView('detail'); }} className="flex-1 py-2 rounded-xl bg-[#1B4D3E] text-white text-xs font-bold">Detalhes</button>
+                          <button type="button" onClick={() => openMaps(it)} className="px-3 py-2 rounded-xl bg-[#0F4C81] text-white text-xs font-bold" aria-label="Como chegar"><IconSvg name="external" /></button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {view === 'detail' && selectedItem && (
+              <div className="max-w-4xl mx-auto space-y-5">
+                <button type="button" onClick={() => setView('home')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border text-xs font-bold">
+                  <IconSvg name="left" /><span>Voltar</span>
+                </button>
+                <div className="bg-white rounded-3xl overflow-hidden shadow-lg border border-[#E9D8A6]">
+                  {selectedItem.image && <img src={selectedItem.image} alt={selectedItem.name || selectedItem.title} className="w-full h-64 sm:h-80 object-cover" />}
+                  <div className="p-6 space-y-4">
+                    <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1B4D3E]">{selectedItem.name || selectedItem.title}</h1>
+                    <p className="text-sm text-slate-700 leading-relaxed">{selectedItem.content || selectedItem.description}</p>
+                    {!selectedItem.detailKind && (
+                      <button type="button" onClick={() => openMaps(selectedItem)} className="px-4 py-2 rounded-xl bg-[#0F4C81] text-white text-xs font-bold inline-flex items-center gap-1.5">
+                        <IconSvg name="mapPin" /><span>{t.howToGetThere}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {view === 'emergencies' && (
+              <div className="max-w-4xl mx-auto space-y-5">
+                <button type="button" onClick={() => setView('home')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border text-xs font-bold"><IconSvg name="left" /><span>Início</span></button>
+                <div className="bg-red-600 text-white rounded-3xl p-6 shadow-lg">
+                  <h1 className="text-2xl font-extrabold">Emergências — Cáceres, MT</h1>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {emergencies.map((em) => (
+                    <div key={em.id} className="bg-white rounded-2xl p-5 shadow border border-red-200 flex items-center justify-between">
+                      <div>
+                        <h2 className="font-extrabold text-base">{em.name}</h2>
+                        <p className="text-xs text-slate-600">{em.desc}</p>
+                        <div className="text-xl font-black text-red-600 mt-1">{em.number}</div>
+                      </div>
+                      <a href={`tel:${em.number}`} className="px-4 py-3 rounded-2xl bg-red-600 text-white text-xs font-extrabold">Ligar</a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {view === 'advertise' && (
+              <div className="max-w-5xl mx-auto space-y-6">
+                <button type="button" onClick={() => setView('home')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border text-xs font-bold"><IconSvg name="left" /><span>Início</span></button>
+                <div className="bg-white rounded-3xl p-6 shadow border border-[#E9D8A6] space-y-4">
+                  <h1 className="text-2xl font-extrabold text-[#1B4D3E]">Planos de Anúncios</h1>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {adPlans.map((plan) => (
+                      <div key={plan.id} className="rounded-2xl border p-4 bg-slate-50 space-y-2">
+                        <h2 className="font-extrabold text-base text-[#1B4D3E]">{plan.name}</h2>
+                        <div className="text-2xl font-black text-[#CA6702]">R$ {plan.price30}</div>
+                        <p className="text-xs text-slate-600">{plan.benefits}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const txt = encodeURIComponent('Olá! Gostaria de contratar um anúncio no Descubra Cáceres.');
+                      window.open(`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${txt}`, '_blank', 'noopener,noreferrer');
+                    }}
+                    className="px-5 py-3 rounded-xl bg-[#CA6702] text-white text-xs font-extrabold"
+                  >
+                    Falar com o Administrador no WhatsApp
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {view === 'register' && (
+              <div className="max-w-3xl mx-auto space-y-5">
+                <button type="button" onClick={() => setView('home')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border text-xs font-bold"><IconSvg name="left" /><span>Início</span></button>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const entry = { id: `biz-${Date.now()}`, ...bizForm, status: 'pending' };
+                    setPendingBusinesses((prev) => [entry, ...prev]);
+                    setBizForm({ name: '', owner: '', whatsapp: '', address: '', type: 'food', description: '' });
+                    showToast('Cadastro enviado para análise!');
+                  }}
+                  className="bg-white rounded-3xl p-6 shadow border border-[#E9D8A6] grid sm:grid-cols-2 gap-4"
+                >
+                  <h1 className="sm:col-span-2 text-2xl font-extrabold text-[#1B4D3E]">Cadastrar Estabelecimento</h1>
+                  <input required type="text" placeholder="Nome" value={bizForm.name} onChange={(e) => setBizForm({ ...bizForm, name: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm" />
+                  <input required type="text" placeholder="WhatsApp" value={bizForm.whatsapp} onChange={(e) => setBizForm({ ...bizForm, whatsapp: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm" />
+                  <input required type="text" placeholder="Endereço em Cáceres - MT" value={bizForm.address} onChange={(e) => setBizForm({ ...bizForm, address: e.target.value })} className="sm:col-span-2 px-4 py-2.5 rounded-xl border text-sm" />
+                  <textarea rows={3} placeholder="Descrição" value={bizForm.description} onChange={(e) => setBizForm({ ...bizForm, description: e.target.value })} className="sm:col-span-2 px-4 py-2.5 rounded-xl border text-sm" />
+                  <button type="submit" className="sm:col-span-2 py-3 rounded-xl bg-[#1B4D3E] text-white text-sm font-extrabold">Enviar Cadastro</button>
+                </form>
+              </div>
+            )}
+
+            {view === 'admin' && (
+              <div className="max-w-5xl mx-auto space-y-6">
+                {!adminLogged ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (adminEmail.trim().toLowerCase() === ADMIN_EMAIL && adminPass === ADMIN_DEFAULT_PASS) {
+                        setAdminLogged(true);
+                        setAdminError('');
+                        showToast('Sessão administrativa iniciada.');
+                      } else {
+                        setAdminError('Credenciais inválidas.');
+                      }
+                    }}
+                    className="max-w-md mx-auto bg-white rounded-3xl p-6 shadow-xl border border-[#E9D8A6] space-y-3"
+                  >
+                    <h1 className="text-xl font-extrabold text-[#1B4D3E] flex items-center gap-2"><IconSvg name="lock" className="w-5 h-5" /><span>Painel Administrativo</span></h1>
+                    {adminError && <div className="text-xs font-bold text-red-600">{adminError}</div>}
+                    <input type="email" required placeholder="E-mail" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border text-sm" />
+                    <input type="password" required placeholder="Senha" value={adminPass} onChange={(e) => setAdminPass(e.target.value)} className="w-full px-4 py-2.5 rounded-xl border text-sm" />
+                    <button type="submit" className="w-full py-3 rounded-xl bg-[#1B4D3E] text-white text-sm font-extrabold">Entrar</button>
+                  </form>
+                ) : (
+                  <div className="space-y-5">
+                    <div className="bg-white rounded-3xl p-5 shadow border flex items-center justify-between">
+                      <h1 className="text-xl font-extrabold text-[#1B4D3E]">Administração</h1>
+                      <button type="button" onClick={() => setAdminLogged(false)} className="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5"><IconSvg name="logout" /><span>Sair</span></button>
+                    </div>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={() => setAdminTab('catalog')} className={`px-4 py-2 rounded-xl text-xs font-bold ${adminTab === 'catalog' ? 'bg-[#1B4D3E] text-white' : 'bg-white border'}`}>Catálogo ({items.length})</button>
+                      <button type="button" onClick={() => setAdminTab('ads')} className={`px-4 py-2 rounded-xl text-xs font-bold ${adminTab === 'ads' ? 'bg-[#1B4D3E] text-white' : 'bg-white border'}`}>Anúncios ({ads.length})</button>
+                    </div>
+
+                    {adminTab === 'catalog' && (
+                      <div className="bg-white rounded-3xl p-6 shadow border space-y-4">
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            const created = {
+                              id: `item-${Date.now()}`,
+                              type: newItemType,
+                              subCategory: 'Geral',
+                              name: newItemName,
+                              address: newItemAddress || 'Cáceres, MT',
+                              description: newItemDesc,
+                              image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80'
+                            };
+                            setItems((prev) => [created, ...prev]);
+                            setNewItemName('');
+                            setNewItemAddress('');
+                            setNewItemDesc('');
+                            showToast('Item adicionado!');
+                          }}
+                          className="grid sm:grid-cols-3 gap-3"
+                        >
+                          <select value={newItemType} onChange={(e) => setNewItemType(e.target.value)} className="px-3 py-2 rounded-xl border text-xs">
+                            <option value="food">Comer e Beber</option>
+                            <option value="stay">Onde Dormir</option>
+                            <option value="place">Lugares</option>
+                            <option value="heritage">Patrimônios</option>
+                            <option value="service">Serviços</option>
+                          </select>
+                          <input required type="text" placeholder="Nome" value={newItemName} onChange={(e) => setNewItemName(e.target.value)} className="px-3 py-2 rounded-xl border text-xs" />
+                          <input type="text" placeholder="Endereço" value={newItemAddress} onChange={(e) => setNewItemAddress(e.target.value)} className="px-3 py-2 rounded-xl border text-xs" />
+                          <input type="text" placeholder="Descrição" value={newItemDesc} onChange={(e) => setNewItemDesc(e.target.value)} className="sm:col-span-2 px-3 py-2 rounded-xl border text-xs" />
+                          <button type="submit" className="py-2 rounded-xl bg-[#1B4D3E] text-white text-xs font-bold">Adicionar</button>
+                        </form>
+                        <div className="space-y-2">
+                          {items.map((it) => (
+                            <div key={it.id} className="p-3 rounded-xl border flex items-center justify-between text-xs">
+                              <span className="font-bold">{it.name} ({it.type})</span>
+                              <button type="button" onClick={() => setItems((prev) => prev.filter((x) => x.id !== it.id))} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {adminTab === 'ads' && (
+                      <div className="bg-white rounded-3xl p-6 shadow border space-y-4">
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            const isPremium = newAdPlan.toLowerCase().includes('premium');
+                            const created = {
+                              id: `ad-${Date.now()}`,
+                              title: newAdTitle,
+                              plan: newAdPlan,
+                              placement: isPremium ? 'premium' : 'standard',
+                              format: 'horizontal',
+                              status: 'active',
+                              startDate: '2026-01-01',
+                              endDate: '2026-12-31',
+                              image: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80',
+                              url: newAdUrl
+                            };
+                            setAds((prev) => [created, ...prev]);
+                            setNewAdTitle('');
+                            setNewAdUrl('');
+                            showToast('Anúncio criado!');
+                          }}
+                          className="grid sm:grid-cols-4 gap-3"
+                        >
+                          <input required type="text" placeholder="Título do anúncio" value={newAdTitle} onChange={(e) => setNewAdTitle(e.target.value)} className="px-3 py-2 rounded-xl border text-xs" />
+                          <select value={newAdPlan} onChange={(e) => setNewAdPlan(e.target.value)} className="px-3 py-2 rounded-xl border text-xs">
+                            {adPlans.map((p) => <option key={p.id} value={p.name}>{p.name}</option>)}
+                          </select>
+                          <input type="url" placeholder="Link externo (opcional)" value={newAdUrl} onChange={(e) => setNewAdUrl(e.target.value)} className="px-3 py-2 rounded-xl border text-xs" />
+                          <button type="submit" className="py-2 rounded-xl bg-[#CA6702] text-white text-xs font-bold">Inserir</button>
+                        </form>
+                        <div className="space-y-2">
+                          {ads.map((a) => (
+                            <div key={a.id} className="p-3 rounded-xl border flex items-center justify-between text-xs">
+                              <span className="font-bold">{a.title} • {a.plan} • {a.status}</span>
+                              <div className="flex gap-2">
+                                <button type="button" onClick={() => setAds((prev) => prev.map((x) => x.id === a.id ? { ...x, status: x.status === 'active' ? 'suspended' : 'active' } : x))} className="px-2.5 py-1 rounded-lg bg-[#1B4D3E] text-white font-bold">
+                                  {a.status === 'active' ? 'Suspender' : 'Ativar'}
+                                </button>
+                                <button type="button" onClick={() => setAds((prev) => prev.filter((x) => x.id !== a.id))} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </main>
+
+          <footer className="bg-[#1B4D3E] text-white border-t border-[#E9D8A6]/40 mt-10">
+            <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+              <div>
+                <div className="font-extrabold text-sm text-[#E9D8A6]">DESCUBRA CÁCERES — MATO GROSSO</div>
+                <p className="text-emerald-100">Turismo, história, cultura, serviços e apoio ao visitante.</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <button type="button" onClick={() => setView('register')} className="px-3 py-2 rounded-xl bg-white/10 font-bold">Cadastrar Estabelecimento</button>
+                <button type="button" onClick={() => setView('advertise')} className="px-3 py-2 rounded-xl bg-[#CA6702] font-bold">Planos de Anúncios</button>
+                <button type="button" onClick={() => setView('admin')} className="px-3 py-2 rounded-xl bg-black/25 text-[#E9D8A6] font-bold">{t.adminAccess}</button>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
