@@ -55,7 +55,7 @@
 
     // Integração Supabase (sincronização entre PC e celular)
     const SUPABASE_URL = 'https://wcbxkeyjzvvcblezwmsx.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7FlhIDNI6jLvSP656ve5lQ_weB7dBSt';
+    const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndjYnhrZXlqenZ2Y2JsZXp3bXN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjE2MTQsImV4cCI6MjExMzE5NzYxNH0.kV7lTMuh5PSPXgtkegkr_-sBUhifVyyRk3vfNtp79ts';
     const sb = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 
     const toDbItem = (it) => ({
