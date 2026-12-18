@@ -8,6 +8,7 @@
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     html, body {
       margin: 0;
@@ -51,6 +52,154 @@
     const PANTANAL_BG_IMAGE =
       'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80';
     const STORAGE_KEY = 'descubra_caceres_state_v3';
+
+    // Integração Supabase (sincronização entre PC e celular)
+    const SUPABASE_URL = 'https://wcbxkeyjzvvcblezwmsx.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7FlhIDNI6jLvSP656ve5lQ_weB7dBSt';
+    const sb = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+
+    const toDbItem = (it) => ({
+      id: it.id,
+      type: it.type,
+      sub_category: it.subCategory || null,
+      name: it.name,
+      address: it.address || null,
+      phone: it.phone || null,
+      hours: it.hours || null,
+      coords: it.coords || null,
+      description: it.description || null,
+      history: it.history || null,
+      status: it.status || null,
+      credit: it.credit || null,
+      is_public: it.isPublic !== undefined ? Boolean(it.isPublic) : true,
+      image: it.image || null
+    });
+    const fromDbItem = (r) => ({
+      id: r.id,
+      type: r.type,
+      subCategory: r.sub_category || '',
+      name: r.name,
+      address: r.address || '',
+      phone: r.phone || '',
+      hours: r.hours || '',
+      coords: r.coords || '',
+      description: r.description || '',
+      history: r.history || '',
+      status: r.status || '',
+      credit: r.credit || '',
+      isPublic: r.is_public !== undefined ? Boolean(r.is_public) : true,
+      image: r.image || ''
+    });
+
+    const toDbAd = (a) => ({
+      id: a.id,
+      title: a.title,
+      company: a.company || null,
+      contact: a.contact || null,
+      plan: a.plan || null,
+      duration_days: Number(a.durationDays) || 30,
+      placement_id: a.placementId || null,
+      placement: a.placement || 'standard',
+      media_type: a.mediaType || 'image',
+      status: a.status || 'pending',
+      start_date: a.startDate || null,
+      end_date: a.endDate || null,
+      image: a.image || null,
+      url: a.url || null
+    });
+    const fromDbAd = (r) => ({
+      id: r.id,
+      title: r.title,
+      company: r.company || '',
+      contact: r.contact || '',
+      plan: r.plan || '',
+      durationDays: r.duration_days || 30,
+      placementId: r.placement_id || 'home_local',
+      placement: r.placement || 'standard',
+      mediaType: r.media_type || 'image',
+      status: r.status || 'pending',
+      startDate: r.start_date || '',
+      endDate: r.end_date || '',
+      image: r.image || '',
+      url: r.url || ''
+    });
+
+    const toDbPlan = (p) => ({
+      id: p.id,
+      name: p.name,
+      days: Number(p.days) || 30,
+      price: Number(p.price) || 0,
+      format: p.format || null,
+      benefits: p.benefits || null
+    });
+    const fromDbPlan = (r) => ({
+      id: r.id,
+      name: r.name,
+      days: r.days || 30,
+      price: r.price || 0,
+      format: r.format || '',
+      benefits: r.benefits || ''
+    });
+
+    const toDbReview = (rv) => ({
+      id: rv.id,
+      item_id: rv.itemId || null,
+      rating: Number(rv.rating) || 5,
+      comment: rv.comment || '',
+      date: rv.date || '',
+      moderated: rv.moderated || 'ok'
+    });
+    const fromDbReview = (r) => ({
+      id: r.id,
+      itemId: r.item_id || '',
+      rating: r.rating || 5,
+      comment: r.comment || '',
+      date: r.date || '',
+      moderated: r.moderated || 'ok'
+    });
+
+    const toDbBiz = (b) => ({
+      id: b.id,
+      name: b.name,
+      doc_id: b.docId || null,
+      owner: b.owner || null,
+      phone: b.phone || null,
+      whatsapp: b.whatsapp || null,
+      address: b.address || null,
+      type: b.type || 'food',
+      sub_category: b.subCategory || null,
+      description: b.description || null,
+      image: b.image || null,
+      status: b.status || 'pending'
+    });
+    const fromDbBiz = (r) => ({
+      id: r.id,
+      name: r.name,
+      docId: r.doc_id || '',
+      owner: r.owner || '',
+      phone: r.phone || '',
+      whatsapp: r.whatsapp || '',
+      address: r.address || '',
+      type: r.type || 'food',
+      subCategory: r.sub_category || '',
+      description: r.description || '',
+      image: r.image || '',
+      status: r.status || 'pending'
+    });
+
+    const sbUpsert = async (table, rows) => {
+      if (!sb) return;
+      const payload = Array.isArray(rows) ? rows : [rows];
+      if (!payload.length) return;
+      const { error } = await sb.from(table).upsert(payload, { onConflict: 'id' });
+      if (error) console.error(`Supabase upsert [${table}]:`, error.message);
+    };
+
+    const sbDelete = async (table, id) => {
+      if (!sb || !id) return;
+      const { error } = await sb.from(table).delete().eq('id', id);
+      if (error) console.error(`Supabase delete [${table}]:`, error.message);
+    };
 
     const AD_PLACEMENTS = [
       { id: 'home_premium', label: 'Home — Banner Premium Principal', maxSlots: 3, tier: 'premium' },
@@ -799,6 +948,47 @@
         setAuditLogs((prev) => [{ id: `log-${Date.now()}`, actor: ADMIN_EMAIL, action, date: new Date().toLocaleString('pt-BR') }, ...prev]);
       };
 
+      // Carrega dados do Supabase ao abrir o app (se houver linhas salvas na nuvem)
+      useEffect(() => {
+        if (!sb) return;
+        let cancelled = false;
+        (async () => {
+          try {
+            const [
+              rItems,
+              rNews,
+              rHist,
+              rLeg,
+              rAds,
+              rPlans,
+              rRev,
+              rBiz
+            ] = await Promise.all([
+              sb.from('items').select('*').order('created_at', { ascending: false }),
+              sb.from('news').select('*').order('created_at', { ascending: false }),
+              sb.from('history_chapters').select('*').order('created_at', { ascending: true }),
+              sb.from('legends').select('*').order('created_at', { ascending: false }),
+              sb.from('ads').select('*').order('created_at', { ascending: false }),
+              sb.from('ad_plans').select('*').order('created_at', { ascending: true }),
+              sb.from('reviews').select('*').order('created_at', { ascending: false }),
+              sb.from('pending_businesses').select('*').order('created_at', { ascending: false })
+            ]);
+            if (cancelled) return;
+            if (rItems.data?.length) setItems(rItems.data.map(fromDbItem));
+            if (rNews.data?.length) setNews(rNews.data);
+            if (rHist.data?.length) setHistoryChapters(rHist.data);
+            if (rLeg.data?.length) setLegends(rLeg.data);
+            if (rAds.data?.length) setAds(rAds.data.map(fromDbAd));
+            if (rPlans.data?.length) setAdPlans(rPlans.data.map(fromDbPlan));
+            if (rRev.data?.length) setReviews(rRev.data.map(fromDbReview));
+            if (rBiz.data?.length) setPendingBusinesses(rBiz.data.map(fromDbBiz));
+          } catch (err) {
+            console.error('Erro ao carregar dados do Supabase:', err);
+          }
+        })();
+        return () => { cancelled = true; };
+      }, []);
+
       // Expiração automática de anúncios vencidos
       useEffect(() => {
         setAds((prev) => {
@@ -806,7 +996,9 @@
           const next = prev.map((a) => {
             if (a.status === 'active' && isAdExpired(a)) {
               changed = true;
-              return { ...a, status: 'expired' };
+              const expiredAd = { ...a, status: 'expired' };
+              sbUpsert('ads', toDbAd(expiredAd));
+              return expiredAd;
             }
             return a;
           });
@@ -1229,6 +1421,7 @@
                         e.preventDefault();
                         const rev = { id: `rev-${Date.now()}`, itemId: selectedItem.id, rating: ratingValue, comment: ratingComment.trim(), date: new Date().toLocaleDateString('pt-BR'), moderated: 'ok' };
                         setReviews((prev) => [rev, ...prev]);
+                        sbUpsert('reviews', toDbReview(rev));
                         setRatingComment('');
                         showToast('Avaliação registrada!');
                       }}
@@ -1358,6 +1551,7 @@
                       url: adForm.url
                     };
                     setAds((prev) => [newAd, ...prev]);
+                    sbUpsert('ads', toDbAd(newAd));
                     showToast('Solicitação enviada! Abrindo WhatsApp...');
                     const txt = encodeURIComponent(
                       `Olá! Quero contratar o ${newAd.plan} (${newAd.durationDays} dias) no espaço "${slotMeta?.label}" para ${newAd.company} (${newAd.contact}).`
@@ -1413,6 +1607,7 @@
                     e.preventDefault();
                     const entry = { id: `biz-${Date.now()}`, ...bizForm, status: 'pending' };
                     setPendingBusinesses((prev) => [entry, ...prev]);
+                    sbUpsert('pending_businesses', toDbBiz(entry));
                     setBizForm({ name: '', docId: '', owner: '', phone: '', whatsapp: '', address: '', type: 'food', subCategory: 'Restaurantes', description: '', image: '' });
                     showToast('Cadastro enviado para análise!');
                   }}
@@ -1526,6 +1721,7 @@
                               image: newItemDraft.image || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80'
                             };
                             setItems((prev) => [created, ...prev]);
+                            sbUpsert('items', toDbItem(created));
                             setNewItemDraft({ type: 'food', subCategory: 'Restaurantes', name: '', address: '', phone: '', hours: '', description: '', image: '' });
                             logAdminAction(`Adicionou item: ${created.name}`);
                             showToast('Item adicionado!');
@@ -1567,7 +1763,7 @@
                                   >
                                     Editar
                                   </button>
-                                  <button type="button" onClick={() => { setItems((prev) => prev.filter((x) => x.id !== it.id)); logAdminAction(`Excluiu item: ${it.name}`); }} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
+                                  <button type="button" onClick={() => { setItems((prev) => prev.filter((x) => x.id !== it.id)); sbDelete('items', it.id); logAdminAction(`Excluiu item: ${it.name}`); }} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
                                 </div>
                               </div>
                               {editingItemId === it.id && editingItemDraft && (
@@ -1586,6 +1782,7 @@
                                       type="button"
                                       onClick={() => {
                                         setItems((prev) => prev.map((x) => (x.id === it.id ? editingItemDraft : x)));
+                                        sbUpsert('items', toDbItem(editingItemDraft));
                                         setEditingItemId(null);
                                         logAdminAction(`Editou item: ${editingItemDraft.name}`);
                                         showToast('Estabelecimento atualizado!');
@@ -1613,6 +1810,7 @@
                               e.preventDefault();
                               const created = { id: `nw-${Date.now()}`, ...newNewsDraft, image: newNewsDraft.image || 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80' };
                               setNews((prev) => [created, ...prev]);
+                              sbUpsert('news', created);
                               setNewNewsDraft({ title: '', category: 'Turismo', date: '2026', summary: '', content: '', source: '', image: '' });
                               logAdminAction(`Criou notícia: ${created.title}`);
                               showToast('Notícia adicionada!');
@@ -1637,7 +1835,7 @@
                                   <span className="font-bold">{n.title} ({n.category})</span>
                                   <div className="flex gap-2">
                                     <button type="button" onClick={() => { setEditingNewsId(n.id); setEditingNewsDraft({ ...n }); }} className="px-2.5 py-1 rounded-lg bg-[#0F4C81] text-white font-bold">Editar</button>
-                                    <button type="button" onClick={() => setNews((prev) => prev.filter((x) => x.id !== n.id))} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
+                                    <button type="button" onClick={() => { setNews((prev) => prev.filter((x) => x.id !== n.id)); sbDelete('news', n.id); }} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
                                   </div>
                                 </div>
                                 {editingNewsId === n.id && editingNewsDraft && (
@@ -1651,7 +1849,7 @@
                                     </div>
                                     <div className="sm:col-span-2 flex gap-2 justify-end">
                                       <button type="button" onClick={() => setEditingNewsId(null)} className="px-3 py-1.5 rounded-lg border font-bold">Cancelar</button>
-                                      <button type="button" onClick={() => { setNews((prev) => prev.map((x) => (x.id === n.id ? editingNewsDraft : x))); setEditingNewsId(null); showToast('Notícia salva!'); }} className="px-3 py-1.5 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
+                                      <button type="button" onClick={() => { setNews((prev) => prev.map((x) => (x.id === n.id ? editingNewsDraft : x))); sbUpsert('news', editingNewsDraft); setEditingNewsId(null); showToast('Notícia salva!'); }} className="px-3 py-1.5 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
                                     </div>
                                   </div>
                                 )}
@@ -1668,6 +1866,7 @@
                               e.preventDefault();
                               const created = { id: `hist-${Date.now()}`, ...newHistoryDraft };
                               setHistoryChapters((prev) => [...prev, created]);
+                              sbUpsert('history_chapters', created);
                               setNewHistoryDraft({ period: '', title: '', content: '', source: '', image: '' });
                               showToast('Capítulo histórico adicionado!');
                             }}
@@ -1689,7 +1888,7 @@
                                   <span className="font-bold">{ch.period} — {ch.title}</span>
                                   <div className="flex gap-2">
                                     <button type="button" onClick={() => { setEditingHistoryId(ch.id); setEditingHistoryDraft({ ...ch }); }} className="px-2.5 py-1 rounded-lg bg-[#0F4C81] text-white font-bold">Editar</button>
-                                    <button type="button" onClick={() => setHistoryChapters((prev) => prev.filter((x) => x.id !== ch.id))} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
+                                    <button type="button" onClick={() => { setHistoryChapters((prev) => prev.filter((x) => x.id !== ch.id)); sbDelete('history_chapters', ch.id); }} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
                                   </div>
                                 </div>
                                 {editingHistoryId === ch.id && editingHistoryDraft && (
@@ -1702,7 +1901,7 @@
                                     </div>
                                     <div className="sm:col-span-2 flex gap-2 justify-end">
                                       <button type="button" onClick={() => setEditingHistoryId(null)} className="px-3 py-1.5 rounded-lg border font-bold">Cancelar</button>
-                                      <button type="button" onClick={() => { setHistoryChapters((prev) => prev.map((x) => (x.id === ch.id ? editingHistoryDraft : x))); setEditingHistoryId(null); showToast('História salva!'); }} className="px-3 py-1.5 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
+                                      <button type="button" onClick={() => { setHistoryChapters((prev) => prev.map((x) => (x.id === ch.id ? editingHistoryDraft : x))); sbUpsert('history_chapters', editingHistoryDraft); setEditingHistoryId(null); showToast('História salva!'); }} className="px-3 py-1.5 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
                                     </div>
                                   </div>
                                 )}
@@ -1719,6 +1918,7 @@
                               e.preventDefault();
                               const created = { id: `leg-${Date.now()}`, ...newLegendDraft, image: newLegendDraft.image || 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80' };
                               setLegends((prev) => [created, ...prev]);
+                              sbUpsert('legends', created);
                               setNewLegendDraft({ title: '', origin: '', description: '', source: '', credit: '', image: '' });
                               showToast('Lenda adicionada!');
                             }}
@@ -1740,7 +1940,7 @@
                                   <span className="font-bold">{leg.title} ({leg.origin})</span>
                                   <div className="flex gap-2">
                                     <button type="button" onClick={() => { setEditingLegendId(leg.id); setEditingLegendDraft({ ...leg }); }} className="px-2.5 py-1 rounded-lg bg-[#0F4C81] text-white font-bold">Editar</button>
-                                    <button type="button" onClick={() => setLegends((prev) => prev.filter((x) => x.id !== leg.id))} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
+                                    <button type="button" onClick={() => { setLegends((prev) => prev.filter((x) => x.id !== leg.id)); sbDelete('legends', leg.id); }} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
                                   </div>
                                 </div>
                                 {editingLegendId === leg.id && editingLegendDraft && (
@@ -1753,7 +1953,7 @@
                                     </div>
                                     <div className="sm:col-span-2 flex gap-2 justify-end">
                                       <button type="button" onClick={() => setEditingLegendId(null)} className="px-3 py-1.5 rounded-lg border font-bold">Cancelar</button>
-                                      <button type="button" onClick={() => { setLegends((prev) => prev.map((x) => (x.id === leg.id ? editingLegendDraft : x))); setEditingLegendId(null); showToast('Lenda salva!'); }} className="px-3 py-1.5 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
+                                      <button type="button" onClick={() => { setLegends((prev) => prev.map((x) => (x.id === leg.id ? editingLegendDraft : x))); sbUpsert('legends', editingLegendDraft); setEditingLegendId(null); showToast('Lenda salva!'); }} className="px-3 py-1.5 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
                                     </div>
                                   </div>
                                 )}
@@ -1772,7 +1972,9 @@
                           <form
                             onSubmit={(e) => {
                               e.preventDefault();
-                              setAdPlans((prev) => [...prev, { id: `plan-${Date.now()}`, ...newPlanDraft, days: Number(newPlanDraft.days) || 30, price: Number(newPlanDraft.price) || 0 }]);
+                              const createdPlan = { id: `plan-${Date.now()}`, ...newPlanDraft, days: Number(newPlanDraft.days) || 30, price: Number(newPlanDraft.price) || 0 };
+                              setAdPlans((prev) => [...prev, createdPlan]);
+                              sbUpsert('ad_plans', toDbPlan(createdPlan));
                               setNewPlanDraft({ name: '', days: 30, price: 199, format: 'Banner Horizontal', benefits: '' });
                               showToast('Plano adicionado!');
                             }}
@@ -1794,7 +1996,7 @@
                                     <input type="number" value={editingPlanDraft.price} onChange={(e) => setEditingPlanDraft({ ...editingPlanDraft, price: Number(e.target.value) })} className="px-2 py-1.5 rounded-lg border" />
                                     <input type="text" value={editingPlanDraft.benefits || ''} onChange={(e) => setEditingPlanDraft({ ...editingPlanDraft, benefits: e.target.value })} className="px-2 py-1.5 rounded-lg border" />
                                     <div className="flex gap-1">
-                                      <button type="button" onClick={() => { setAdPlans((prev) => prev.map((x) => (x.id === pl.id ? editingPlanDraft : x))); setEditingPlanId(null); showToast('Plano atualizado!'); }} className="px-2.5 py-1 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
+                                      <button type="button" onClick={() => { setAdPlans((prev) => prev.map((x) => (x.id === pl.id ? editingPlanDraft : x))); sbUpsert('ad_plans', toDbPlan(editingPlanDraft)); setEditingPlanId(null); showToast('Plano atualizado!'); }} className="px-2.5 py-1 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
                                       <button type="button" onClick={() => setEditingPlanId(null)} className="px-2.5 py-1 rounded-lg border font-bold">X</button>
                                     </div>
                                   </div>
@@ -1803,7 +2005,7 @@
                                     <span className="font-bold">{pl.name} — {pl.days} dias — R$ {pl.price}</span>
                                     <div className="flex gap-2">
                                       <button type="button" onClick={() => { setEditingPlanId(pl.id); setEditingPlanDraft({ ...pl }); }} className="px-2.5 py-1 rounded-lg bg-[#0F4C81] text-white font-bold">Editar</button>
-                                      <button type="button" onClick={() => setAdPlans((prev) => prev.filter((x) => x.id !== pl.id))} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
+                                      <button type="button" onClick={() => { setAdPlans((prev) => prev.filter((x) => x.id !== pl.id)); sbDelete('ad_plans', pl.id); }} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
                                     </div>
                                   </>
                                 )}
@@ -1839,6 +2041,7 @@
                                 url: newAdDraft.url
                               };
                               setAds((prev) => [created, ...prev]);
+                              sbUpsert('ads', toDbAd(created));
                               setNewAdDraft({ title: '', company: '', contact: '', planId: 'plan-30d', placementId: 'home_premium', mediaType: 'image', image: '', url: '', startDate: todayStr(), status: 'active' });
                               logAdminAction(`Criou anúncio: ${created.title}`);
                               showToast('Anúncio inserido!');
@@ -1895,12 +2098,17 @@
                                       </button>
                                       <button
                                         type="button"
-                                        onClick={() => setAds((prev) => prev.map((x) => (x.id === a.id ? { ...x, status: x.status === 'active' ? 'suspended' : 'active' } : x)))}
+                                        onClick={() => setAds((prev) => prev.map((x) => {
+                                          if (x.id !== a.id) return x;
+                                          const updated = { ...x, status: x.status === 'active' ? 'suspended' : 'active' };
+                                          sbUpsert('ads', toDbAd(updated));
+                                          return updated;
+                                        }))}
                                         className="px-2.5 py-1 rounded-lg bg-[#1B4D3E] text-white font-bold"
                                       >
                                         {a.status === 'active' ? 'Suspender' : 'Ativar'}
                                       </button>
-                                      <button type="button" onClick={() => setAds((prev) => prev.filter((x) => x.id !== a.id))} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
+                                      <button type="button" onClick={() => { setAds((prev) => prev.filter((x) => x.id !== a.id)); sbDelete('ads', a.id); }} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
                                     </div>
                                   </div>
                                   {editingAdId === a.id && editingAdDraft && (
@@ -1929,7 +2137,7 @@
                                       </div>
                                       <div className="sm:col-span-3 flex gap-2 justify-end">
                                         <button type="button" onClick={() => setEditingAdId(null)} className="px-3 py-1.5 rounded-lg border font-bold">Cancelar</button>
-                                        <button type="button" onClick={() => { setAds((prev) => prev.map((x) => (x.id === a.id ? editingAdDraft : x))); setEditingAdId(null); showToast('Anúncio atualizado!'); }} className="px-3 py-1.5 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
+                                        <button type="button" onClick={() => { setAds((prev) => prev.map((x) => (x.id === a.id ? editingAdDraft : x))); sbUpsert('ads', toDbAd(editingAdDraft)); setEditingAdId(null); showToast('Anúncio atualizado!'); }} className="px-3 py-1.5 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
                                       </div>
                                     </div>
                                   )}
@@ -1950,8 +2158,12 @@
                             <button
                               type="button"
                               onClick={() => {
-                                setItems((prev) => [{ id: `item-${Date.now()}`, type: b.type || 'food', subCategory: b.subCategory || 'Geral', name: b.name, address: b.address, description: b.description || '', image: b.image || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80' }, ...prev]);
-                                setPendingBusinesses((prev) => prev.map((x) => (x.id === b.id ? { ...x, status: 'approved' } : x)));
+                                const approvedItem = { id: `item-${Date.now()}`, type: b.type || 'food', subCategory: b.subCategory || 'Geral', name: b.name, address: b.address, description: b.description || '', image: b.image || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80' };
+                                const approvedBiz = { ...b, status: 'approved' };
+                                setItems((prev) => [approvedItem, ...prev]);
+                                sbUpsert('items', toDbItem(approvedItem));
+                                setPendingBusinesses((prev) => prev.map((x) => (x.id === b.id ? approvedBiz : x)));
+                                sbUpsert('pending_businesses', toDbBiz(approvedBiz));
                                 showToast('Aprovado!');
                               }}
                               className="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold inline-flex items-center gap-1"
@@ -2001,4 +2213,3 @@
   </script>
 </body>
 </html>
-```[cite: 7]
