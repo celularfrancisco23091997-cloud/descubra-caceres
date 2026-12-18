@@ -43,7 +43,7 @@
     const ADMIN_WHATSAPP_NUMBER = '5565998028380';
     const PANTANAL_BG_IMAGE =
       'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80';
-    const STORAGE_KEY = 'descubra_caceres_state_v1';
+    const STORAGE_KEY = 'descubra_caceres_state_v2';
 
     const TRANSLATIONS = {
       'pt-BR': {
@@ -81,7 +81,6 @@
       }
     };
 
-    // Ícones SVG leves e auto-contidos (sem depender de bundlers)
     const IconSvg = ({ name, className = 'w-4 h-4' }) => {
       const paths = {
         search: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />,
@@ -104,6 +103,7 @@
         logout: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H9m4 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1" />,
         trash: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />,
         external: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 3h7v7m0-7L10 14M5 5v14h14" />,
+        check: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />,
         book: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z" />,
         landmark: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 20h18M5 20V10m4 10V10m6 10V10m4 10V10M2 10l10-6 10 6" />,
         sparkles: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3l1.5 3.5L10 8l-3.5 1.5L5 13l-1.5-3.5L0 8l3.5-1.5L5 3zm13 8l1 2.5L21.5 14.5 19 15.5 18 18l-1-2.5-2.5-1 2.5-1L18 11z" />,
@@ -136,7 +136,7 @@
         id: 'hist-1',
         period: '1778',
         title: 'Fundação: Vila Maria do Paraguai',
-        content: 'Fundada em 6 de outubro de 1778 por Luís de Albuquerque de Melo Pereira e Cáceres, a então Vila Maria do Paraguai surgiu como marco estratégico da Coroa Portuguesa na fronteira oeste.',
+        content: 'Fundada em 6 de outubro de 1778 por Luís de Albuquerque de Melo Pereira e Cáceres, a então Vila Maria do Paraguai surgiu como marco estratégico da Coroa Portuguesa na fronteira oeste, garantindo a soberania sobre a bacia do Alto Paraguai.',
         source: 'Arquivo Público de Mato Grosso / IPHAN'
       },
       {
@@ -150,7 +150,7 @@
         id: 'hist-3',
         period: 'Século XX – Atual',
         title: 'Desenvolvimento Urbano, Cultura e Pantanal',
-        content: 'Cáceres manteve seu acervo arquitetônico, fortaleceu o FIPe e ampliou sua vocação universitária, ambiental e turística às margens do Pantanal.',
+        content: 'Cáceres manteve seu acervo arquitetônico, fortaleceu o FIPe (Festival Internacional de Pesca Esportiva) e ampliou sua vocação universitária, ambiental e turística às margens do Pantanal.',
         source: 'Prefeitura Municipal de Cáceres / UNEMAT'
       }
     ];
@@ -160,7 +160,7 @@
         id: 'leg-1',
         title: 'O Minhocão do Rio Paraguai',
         origin: 'Tradição Ribeirinha Pantaneira',
-        description: 'Relato popular entre pescadores e barqueiros sobre uma criatura gigantesca submersa nas águas profundas e curvas do Rio Paraguai.',
+        description: 'Relato popular entre pescadores e barqueiros sobre uma criatura gigantesca submersa nas águas profundas e curvas do Rio Paraguai, associada a redemoinhos repentinos.',
         source: 'Relatos orais da cultura pantaneira',
         credit: 'Acervo Cultural Cáceres',
         image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80'
@@ -261,6 +261,18 @@
         image: 'https://images.unsplash.com/photo-1499678329028-101435549a4e?auto=format&fit=crop&w=900&q=80'
       },
       {
+        id: 'pl-3',
+        type: 'place',
+        subCategory: 'Dolinas e Formações Naturais',
+        name: 'Dolina Água Milagrosa',
+        isPublic: false,
+        address: 'Zona Rural, Cáceres - MT (Acesso mediante autorização)',
+        coords: '-16.2100, -57.6500',
+        hours: 'Consulte prévia autorização',
+        description: 'Formação geológica em propriedade particular; o acesso depende de autorização prévia.',
+        image: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=900&q=80'
+      },
+      {
         id: 'fd-1',
         type: 'food',
         subCategory: 'Peixarias',
@@ -272,6 +284,17 @@
         image: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80'
       },
       {
+        id: 'fd-2',
+        type: 'food',
+        subCategory: 'Restaurantes',
+        name: 'Restaurante Sabor do Pantanal',
+        address: 'Centro, Cáceres - MT',
+        phone: 'Pendente de verificação',
+        hours: 'Diário',
+        description: 'Refeições executivas e pratos típicos mato-grossenses.',
+        image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80'
+      },
+      {
         id: 'st-1',
         type: 'stay',
         subCategory: 'Hotéis',
@@ -281,6 +304,17 @@
         hours: 'Recepção 24h',
         description: 'Hospedagem tradicional na área central de Cáceres.',
         image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'st-2',
+        type: 'stay',
+        subCategory: 'Pousadas',
+        name: 'Pousada do Rio Paraguai',
+        address: 'Margem do Rio Paraguai, Cáceres - MT',
+        phone: 'Pendente de verificação',
+        hours: 'Sob reserva',
+        description: 'Hospedagem com foco em pesca esportiva e natureza.',
+        image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80'
       },
       {
         id: 'sv-1',
@@ -304,10 +338,10 @@
     ];
 
     const INITIAL_AD_PLANS = [
-      { id: 'plan-basic', name: 'Plano Básico', price30: 149, format: 'Quadrado / Barra', locations: 'Categorias selecionadas', benefits: 'Carrossel até 3 anunciantes.' },
-      { id: 'plan-commercial', name: 'Plano Comercial', price30: 249, format: 'Banner Horizontal', locations: 'Categorias e estabelecimentos', benefits: 'Destaque em subcategorias.' },
-      { id: 'plan-featured', name: 'Plano Destaque', price30: 399, format: 'Barra Destaque', locations: 'Home e notícias', benefits: 'Rotação prioritária.' },
-      { id: 'plan-premium', name: 'Plano Premium', price30: 599, format: 'Adaptável Multi-Área', locations: 'Home, categorias e detalhes', benefits: 'Máxima visibilidade.' }
+      { id: 'plan-basic', name: 'Plano Básico', price30: 149, format: 'Quadrado / Barra', mediaSpec: 'Img/GIF/Vídeo (auto-adapta ao app)', locations: 'Categorias selecionadas', benefits: 'Carrossel até 3 anunciantes.' },
+      { id: 'plan-commercial', name: 'Plano Comercial', price30: 249, format: 'Banner Horizontal', mediaSpec: 'Img/GIF/Vídeo (auto-adapta ao app)', locations: 'Categorias e estabelecimentos', benefits: 'Destaque em subcategorias.' },
+      { id: 'plan-featured', name: 'Plano Destaque', price30: 399, format: 'Barra Destaque', mediaSpec: 'Img/GIF/Vídeo (auto-adapta ao app)', locations: 'Home e notícias', benefits: 'Rotação prioritária.' },
+      { id: 'plan-premium', name: 'Plano Premium', price30: 599, format: 'Adaptável Multi-Área', mediaSpec: 'Img/GIF/Vídeo (auto-adapta ao app)', locations: 'Home, categorias e detalhes', benefits: 'Máxima visibilidade.' }
     ];
 
     const INITIAL_ADS = [
@@ -326,6 +360,19 @@
       },
       {
         id: 'ad-2',
+        title: 'Passeios Náuticos no Rio Paraguai',
+        plan: 'Plano Comercial',
+        placement: 'standard',
+        mediaType: 'image',
+        format: 'horizontal',
+        status: 'active',
+        startDate: '2026-01-01',
+        endDate: '2026-12-31',
+        image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=80',
+        url: ''
+      },
+      {
+        id: 'ad-3',
         title: 'Hospedagem e Turismo em Cáceres',
         plan: 'Plano Premium',
         placement: 'premium',
@@ -345,6 +392,14 @@
       if (ad.startDate && today < ad.startDate) return false;
       if (ad.endDate && today > ad.endDate) return false;
       return true;
+    };
+
+    const inferMediaType = (url = '', explicitType = '') => {
+      if (explicitType === 'video' || explicitType === 'gif' || explicitType === 'image') return explicitType;
+      const lower = url.toLowerCase();
+      if (lower.includes('.mp4') || lower.includes('.webm') || lower.includes('.ogg')) return 'video';
+      if (lower.includes('.gif')) return 'gif';
+      return 'image';
     };
 
     const DescubraCaceresLogo = () => (
@@ -370,24 +425,30 @@
       </div>
     );
 
-    const AdSlot = ({ tier = 'standard', ads = [], onAdvertiseClick, label = 'Espaço Publicitário' }) => {
+    const AdSlot = ({ format = 'adaptive', tier = 'standard', ads = [], onAdvertiseClick, label = 'Espaço Publicitário' }) => {
       const [slideIdx, setSlideIdx] = useState(0);
-      const pool = useMemo(() => {
+
+      const carouselAds = useMemo(() => {
         const activeList = ads.filter(isAdCurrentlyActive);
         const byTier =
           tier === 'premium'
             ? activeList.filter((a) => a.placement === 'premium' || String(a.plan || '').toLowerCase().includes('premium'))
             : activeList.filter((a) => a.placement !== 'premium' && !String(a.plan || '').toLowerCase().includes('premium'));
-        return (byTier.length ? byTier : tier === 'standard' ? activeList : []).slice(0, 3);
+        const pool = byTier.length ? byTier : tier === 'standard' ? activeList : [];
+        return pool.slice(0, 3);
       }, [ads, tier]);
 
       useEffect(() => {
-        if (pool.length <= 1) return;
-        const timer = setInterval(() => setSlideIdx((i) => (i + 1) % pool.length), 5000);
-        return () => clearInterval(timer);
-      }, [pool.length]);
+        setSlideIdx(0);
+      }, [carouselAds.length]);
 
-      const activeAd = pool[slideIdx % Math.max(pool.length, 1)];
+      useEffect(() => {
+        if (carouselAds.length <= 1) return;
+        const timer = setInterval(() => setSlideIdx((prev) => (prev + 1) % carouselAds.length), 5000);
+        return () => clearInterval(timer);
+      }, [carouselAds.length]);
+
+      const activeAd = carouselAds[slideIdx % Math.max(carouselAds.length, 1)];
       if (!activeAd) {
         return (
           <button
@@ -395,11 +456,14 @@
             onClick={onAdvertiseClick}
             className="my-4 w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border border-dashed border-[#E9D8A6] bg-[#1B4D3E]/5 text-xs text-slate-700 hover:bg-[#1B4D3E]/10"
           >
-            <span className="truncate font-medium">{label} disponível</span>
+            <span className="truncate font-medium">{label} disponível (até 3 anunciantes em carrossel)</span>
             <span className="shrink-0 font-bold text-[#CA6702]">Anuncie aqui →</span>
           </button>
         );
       }
+
+      const mediaKind = inferMediaType(activeAd.image, activeAd.mediaType);
+      const heightClass = tier === 'premium' ? 'h-28 sm:h-36' : 'h-24 sm:h-28';
 
       return (
         <div
@@ -416,12 +480,17 @@
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') onAdvertiseClick?.();
           }}
+          aria-label={activeAd.title}
           className={`my-4 w-full relative rounded-2xl overflow-hidden shadow-md border ${
-            tier === 'premium' ? 'border-[#CA6702] h-28 sm:h-36' : 'border-[#E9D8A6] h-24 sm:h-28'
-          } cursor-pointer group`}
+            tier === 'premium' ? 'border-[#CA6702] ring-2 ring-[#E9D8A6]/70' : 'border-[#E9D8A6]'
+          } group ${heightClass} cursor-pointer`}
         >
-          <img src={activeAd.image} alt={activeAd.title} className="w-full h-full object-cover brightness-75 group-hover:scale-105 transition duration-500" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1B4D3E]/90 via-[#1B4D3E]/60 to-black/25 flex items-center px-5 text-white">
+          {mediaKind === 'video' ? (
+            <video src={activeAd.image} autoPlay muted loop playsInline className="w-full h-full object-cover brightness-75 group-hover:scale-105 transition duration-500" />
+          ) : (
+            <img src={activeAd.image} alt={activeAd.title} className="w-full h-full object-cover brightness-75 group-hover:scale-105 transition duration-500" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1B4D3E]/90 via-[#1B4D3E]/60 to-black/25 flex items-center justify-between px-4 sm:px-6 text-white gap-3">
             <h4 className="font-bold text-sm sm:text-base truncate">{activeAd.title}</h4>
           </div>
         </div>
@@ -453,6 +522,7 @@
       const [a11yOpen, setA11yOpen] = useState(false);
       const [fontScale, setFontScale] = useState(100);
       const [highContrast, setHighContrast] = useState(false);
+      const [dyslexiaFont, setDyslexiaFont] = useState(false);
 
       const [items, setItems] = useState(saved?.items || INITIAL_ITEMS);
       const [historyChapters, setHistoryChapters] = useState(saved?.historyChapters || INITIAL_HISTORY);
@@ -463,49 +533,114 @@
       const [ads, setAds] = useState(saved?.ads || INITIAL_ADS);
       const [reviews, setReviews] = useState(saved?.reviews || []);
       const [pendingBusinesses, setPendingBusinesses] = useState(saved?.pendingBusinesses || []);
+      const [auditLogs, setAuditLogs] = useState(saved?.auditLogs || []);
 
       const [newsIdx, setNewsIdx] = useState(0);
       const [attrIdx, setAttrIdx] = useState(0);
       const [ratingValue, setRatingValue] = useState(5);
       const [ratingComment, setRatingComment] = useState('');
 
+      const [adForm, setAdForm] = useState({
+        company: '',
+        contact: '',
+        planId: 'plan-commercial',
+        days: 30,
+        startDate: new Date().toISOString().slice(0, 10),
+        endDate: '',
+        mediaType: 'image',
+        title: '',
+        image: '',
+        url: ''
+      });
+
+      const [newAdDraft, setNewAdDraft] = useState({
+        title: '',
+        plan: 'Plano Premium',
+        mediaType: 'image',
+        image: '',
+        url: '',
+        startDate: new Date().toISOString().slice(0, 10),
+        endDate: '',
+        status: 'active'
+      });
+
+      const [bizForm, setBizForm] = useState({
+        name: '',
+        docId: '',
+        owner: '',
+        phone: '',
+        whatsapp: '',
+        address: '',
+        type: 'food',
+        subCategory: 'Restaurantes',
+        description: ''
+      });
+
       const [adminLogged, setAdminLogged] = useState(false);
       const [adminEmail, setAdminEmail] = useState('');
       const [adminPass, setAdminPass] = useState('');
       const [adminError, setAdminError] = useState('');
-      const [adminTab, setAdminTab] = useState('catalog');
+      const [adminTab, setAdminTab] = useState('overview');
 
-      const [newItemName, setNewItemName] = useState('');
-      const [newItemType, setNewItemType] = useState('food');
-      const [newItemAddress, setNewItemAddress] = useState('');
-      const [newItemDesc, setNewItemDesc] = useState('');
-
-      const [newAdTitle, setNewAdTitle] = useState('');
-      const [newAdPlan, setNewAdPlan] = useState('Plano Premium');
-      const [newAdUrl, setNewAdUrl] = useState('');
-
-      const [bizForm, setBizForm] = useState({ name: '', owner: '', whatsapp: '', address: '', type: 'food', description: '' });
+      const [newItemDraft, setNewItemDraft] = useState({
+        type: 'food',
+        subCategory: 'Restaurantes',
+        name: '',
+        address: '',
+        description: '',
+        image: ''
+      });
 
       useEffect(() => {
         try {
           localStorage.setItem(
             STORAGE_KEY,
-            JSON.stringify({ items, historyChapters, legends, news, emergencies, adPlans, ads, reviews, pendingBusinesses })
+            JSON.stringify({ items, historyChapters, legends, news, emergencies, adPlans, ads, reviews, pendingBusinesses, auditLogs })
           );
         } catch (_) {}
-      }, [items, historyChapters, legends, news, emergencies, adPlans, ads, reviews, pendingBusinesses]);
+      }, [items, historyChapters, legends, news, emergencies, adPlans, ads, reviews, pendingBusinesses, auditLogs]);
 
       const showToast = (msg) => {
         setToast(msg);
         setTimeout(() => setToast(''), 3000);
       };
 
+      const logAdminAction = (action) => {
+        setAuditLogs((prev) => [{ id: `log-${Date.now()}`, actor: ADMIN_EMAIL, action, date: new Date().toLocaleString('pt-BR') }, ...prev]);
+      };
+
       const attractions = useMemo(() => items.filter((i) => i.type === 'place' || i.type === 'heritage'), [items]);
+
       const searchResults = useMemo(() => {
         const q = searchQuery.trim().toLowerCase();
         if (!q) return [];
-        return items.filter((i) => i.name.toLowerCase().includes(q) || (i.description || '').toLowerCase().includes(q)).slice(0, 6);
-      }, [searchQuery, items]);
+        const fromItems = items.filter((i) => i.name.toLowerCase().includes(q) || (i.description || '').toLowerCase().includes(q));
+        const fromLegends = legends.filter((l) => l.title.toLowerCase().includes(q)).map((l) => ({ ...l, name: l.title, detailKind: 'legend' }));
+        const fromNews = news.filter((n) => n.title.toLowerCase().includes(q)).map((n) => ({ ...n, name: n.title, detailKind: 'news' }));
+        return [...fromItems, ...fromLegends, ...fromNews].slice(0, 8);
+      }, [searchQuery, items, legends, news]);
+
+      const topRatedItems = useMemo(() => {
+        return items
+          .filter((i) => ['food', 'stay', 'service', 'place'].includes(i.type))
+          .map((it) => {
+            const revs = reviews.filter((r) => r.itemId === it.id && r.moderated !== 'hidden');
+            const avg = revs.length ? revs.reduce((acc, r) => acc + Number(r.rating || 0), 0) / revs.length : 4.5;
+            return { ...it, avgRating: Number(avg.toFixed(1)), reviewCount: revs.length };
+          })
+          .sort((a, b) => b.avgRating - a.avgRating)
+          .slice(0, 6);
+      }, [items, reviews]);
+
+      const subCategories = useMemo(() => {
+        const set = new Set(items.filter((i) => i.type === activeCategory).map((i) => i.subCategory).filter(Boolean));
+        return ['Todos', ...Array.from(set)];
+      }, [items, activeCategory]);
+
+      const categoryItems = useMemo(() => {
+        const base = items.filter((i) => i.type === activeCategory);
+        return subFilter === 'Todos' ? base : base.filter((i) => i.subCategory === subFilter);
+      }, [items, activeCategory, subFilter]);
 
       const openMaps = (item) => {
         const q = item.coords || `${item.name}, Cáceres, Mato Grosso, Brasil`;
@@ -514,7 +649,7 @@
 
       return (
         <div
-          className={`min-h-screen relative flex flex-col ${highContrast ? 'bg-black text-yellow-200' : 'text-slate-900'}`}
+          className={`min-h-screen relative flex flex-col ${highContrast ? 'bg-black text-yellow-200' : 'text-slate-900'} ${dyslexiaFont ? 'tracking-wide leading-relaxed' : ''}`}
           style={{ fontSize: `${fontScale}%` }}
         >
           <div className="fixed inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: `url(${PANTANAL_BG_IMAGE})` }} />
@@ -568,6 +703,9 @@
                 <button type="button" onClick={() => setHighContrast((h) => !h)} className="px-3 py-1.5 rounded-lg border font-bold flex items-center gap-1.5">
                   <IconSvg name="contrast" /><span>Alto Contraste</span>
                 </button>
+                <button type="button" onClick={() => setDyslexiaFont((d) => !d)} className="px-3 py-1.5 rounded-lg border font-bold">
+                  Fonte Dislexia: {dyslexiaFont ? 'ON' : 'OFF'}
+                </button>
                 <div className="flex items-center gap-1.5">
                   <IconSvg name="globe" className="text-[#0F4C81]" />
                   {['pt-BR', 'en', 'es'].map((code) => (
@@ -592,8 +730,8 @@
                     <div className="absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-[#E9D8A6] z-30 overflow-hidden">
                       {searchResults.map((s) => (
                         <button key={s.id} type="button" onClick={() => { setSelectedItem(s); setView('detail'); setSearchQuery(''); }} className="w-full text-left px-4 py-3 hover:bg-emerald-50 flex items-center justify-between text-sm border-b last:border-b-0">
-                          <span className="font-bold text-[#1B4D3E]">{s.name}</span>
-                          <span className="text-xs text-slate-500">{s.subCategory}</span>
+                          <span className="font-bold text-[#1B4D3E]">{s.name || s.title}</span>
+                          <span className="text-xs text-slate-500">{s.subCategory || s.category || 'Conteúdo'}</span>
                         </button>
                       ))}
                     </div>
@@ -620,20 +758,27 @@
                     </div>
                   </div>
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {news.slice(0, 3).map((n) => (
-                      <article key={n.id} className="rounded-2xl overflow-hidden border bg-slate-50 flex flex-col">
-                        <img src={n.image} alt={n.title} className="h-40 w-full object-cover" />
-                        <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-                          <div>
-                            <span className="text-[10px] font-bold uppercase text-[#CA6702]">{n.category} • {n.date}</span>
-                            <h3 className="font-bold text-sm text-[#1B4D3E] mt-1">{n.title}</h3>
-                            <p className="text-xs text-slate-600 mt-1 line-clamp-2">{n.summary}</p>
+                    {news.slice(0, 3).map((n, idx) => (
+                      <Fragment key={n.id}>
+                        <article className="rounded-2xl overflow-hidden border bg-slate-50 flex flex-col">
+                          <img src={n.image} alt={n.title} className="h-40 w-full object-cover" />
+                          <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                            <div>
+                              <span className="text-[10px] font-bold uppercase text-[#CA6702]">{n.category} • {n.date}</span>
+                              <h3 className="font-bold text-sm text-[#1B4D3E] mt-1">{n.title}</h3>
+                              <p className="text-xs text-slate-600 mt-1 line-clamp-2">{n.summary}</p>
+                            </div>
+                            <button type="button" onClick={() => { setSelectedItem({ ...n, detailKind: 'news' }); setView('detail'); }} className="text-left text-xs font-bold text-[#0F4C81] hover:underline">
+                              Ler completo
+                            </button>
                           </div>
-                          <button type="button" onClick={() => { setSelectedItem({ ...n, detailKind: 'news' }); setView('detail'); }} className="text-left text-xs font-bold text-[#0F4C81] hover:underline">
-                            Ler completo
-                          </button>
-                        </div>
-                      </article>
+                        </article>
+                        {idx === 1 && (
+                          <div className="sm:col-span-2 lg:col-span-1 flex items-center">
+                            <AdSlot tier="standard" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Patrocínio" />
+                          </div>
+                        )}
+                      </Fragment>
                     ))}
                   </div>
                 </section>
@@ -668,81 +813,153 @@
                 })()}
 
                 <AdSlot tier="standard" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Patrocínio Local" />
+
+                <section className="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border border-[#E9D8A6] space-y-4">
+                  <h2 className="text-lg sm:text-xl font-extrabold text-[#1B4D3E]">{t.topRated}</h2>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {topRatedItems.map((it) => (
+                      <div key={it.id} onClick={() => { setSelectedItem(it); setView('detail'); }} className="rounded-2xl overflow-hidden border bg-slate-50 cursor-pointer hover:shadow-md transition">
+                        <img src={it.image} alt={it.name} className="h-36 w-full object-cover" />
+                        <div className="p-4 space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-bold text-[#CA6702]">{it.subCategory}</span>
+                            <span className="text-xs font-extrabold text-amber-600">★ {it.avgRating} ({it.reviewCount})</span>
+                          </div>
+                          <h3 className="font-bold text-sm text-[#1B4D3E]">{it.name}</h3>
+                          <p className="text-xs text-slate-500 truncate">{it.address}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
               </>
             )}
 
             {view === 'category' && (
               <div className="space-y-5">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <button type="button" onClick={() => setView('home')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border text-xs font-bold">
                     <IconSvg name="left" /><span>Início</span>
                   </button>
                   <h1 className="text-xl sm:text-2xl font-extrabold text-[#1B4D3E]">{CATEGORIES.find((c) => c.id === activeCategory)?.label}</h1>
                 </div>
 
+                {/* Anúncio no topo de TODAS as categorias */}
+                <AdSlot
+                  tier={activeCategory === 'places' || activeCategory === 'food' ? 'premium' : 'standard'}
+                  ads={ads}
+                  onAdvertiseClick={() => setView('advertise')}
+                  label="Patrocínio da Categoria"
+                />
+
+                {['places', 'food', 'stay', 'services'].includes(activeCategory) && (
+                  <div className="bg-white/95 rounded-2xl px-4 py-3 border border-[#E9D8A6] shadow-sm text-xs sm:text-sm">
+                    Não encontrou o que procura?{' '}
+                    <button type="button" onClick={() => setView('register')} className="font-extrabold text-[#1B4D3E] underline hover:text-[#CA6702]">
+                      Clique aqui e cadastre, é gratuito.
+                    </button>
+                  </div>
+                )}
+
                 {activeCategory === 'history' && (
                   <div className="space-y-4">
-                    {historyChapters.map((ch) => (
-                      <article key={ch.id} className="bg-white rounded-2xl p-6 shadow border border-[#E9D8A6] space-y-2">
-                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-[#1B4D3E]">{ch.period}</span>
-                        <h2 className="text-xl font-extrabold text-[#1B4D3E]">{ch.title}</h2>
-                        <p className="text-sm text-slate-700">{ch.content}</p>
-                        <p className="text-xs text-slate-500">Fonte: {ch.source}</p>
-                      </article>
+                    {historyChapters.map((ch, i) => (
+                      <Fragment key={ch.id}>
+                        <article className="bg-white rounded-2xl p-6 shadow border border-[#E9D8A6] space-y-2">
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-[#1B4D3E]">{ch.period}</span>
+                          <h2 className="text-xl font-extrabold text-[#1B4D3E]">{ch.title}</h2>
+                          <p className="text-sm text-slate-700">{ch.content}</p>
+                          <p className="text-xs text-slate-500">Fonte: {ch.source}</p>
+                        </article>
+                        {i === 0 && <AdSlot tier="standard" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Apoio Cultural" />}
+                      </Fragment>
                     ))}
                   </div>
                 )}
 
                 {activeCategory === 'legends' && (
                   <div className="grid md:grid-cols-2 gap-5">
-                    {legends.map((leg) => (
-                      <article key={leg.id} className="bg-white rounded-2xl overflow-hidden shadow border border-[#E9D8A6]">
-                        <img src={leg.image} alt={leg.title} className="h-48 w-full object-cover" />
-                        <div className="p-5 space-y-2">
-                          <span className="text-[11px] font-bold text-[#CA6702]">{leg.origin}</span>
-                          <h2 className="text-lg font-extrabold text-[#1B4D3E]">{leg.title}</h2>
-                          <p className="text-sm text-slate-700">{leg.description}</p>
-                        </div>
-                      </article>
+                    {legends.map((leg, i) => (
+                      <Fragment key={leg.id}>
+                        <article className="bg-white rounded-2xl overflow-hidden shadow border border-[#E9D8A6]">
+                          <img src={leg.image} alt={leg.title} className="h-48 w-full object-cover" />
+                          <div className="p-5 space-y-2">
+                            <span className="text-[11px] font-bold text-[#CA6702]">{leg.origin}</span>
+                            <h2 className="text-lg font-extrabold text-[#1B4D3E]">{leg.title}</h2>
+                            <p className="text-sm text-slate-700">{leg.description}</p>
+                          </div>
+                        </article>
+                        {i === 0 && <AdSlot tier="standard" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Anúncio em Lendas" />}
+                      </Fragment>
                     ))}
                   </div>
                 )}
 
                 {activeCategory === 'news' && (
                   <div className="grid md:grid-cols-2 gap-5">
-                    {news.map((n) => (
-                      <article key={n.id} className="bg-white rounded-2xl overflow-hidden shadow border border-[#E9D8A6]">
-                        <img src={n.image} alt={n.title} className="h-48 w-full object-cover" />
-                        <div className="p-5 space-y-2">
-                          <span className="text-xs font-bold text-[#0F4C81]">{n.category} • {n.date}</span>
-                          <h2 className="text-lg font-extrabold text-[#1B4D3E]">{n.title}</h2>
-                          <p className="text-sm text-slate-700">{n.content}</p>
-                        </div>
-                      </article>
+                    {news.map((n, i) => (
+                      <Fragment key={n.id}>
+                        <article className="bg-white rounded-2xl overflow-hidden shadow border border-[#E9D8A6]">
+                          <img src={n.image} alt={n.title} className="h-48 w-full object-cover" />
+                          <div className="p-5 space-y-2">
+                            <span className="text-xs font-bold text-[#0F4C81]">{n.category} • {n.date}</span>
+                            <h2 className="text-lg font-extrabold text-[#1B4D3E]">{n.title}</h2>
+                            <p className="text-sm text-slate-700">{n.content}</p>
+                          </div>
+                        </article>
+                        {i === 0 && <AdSlot tier="standard" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Publicidade em Notícias" />}
+                      </Fragment>
                     ))}
                   </div>
                 )}
 
                 {!['history', 'legends', 'news'].includes(activeCategory) && (
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {items.filter((i) => i.type === activeCategory).map((it) => (
-                      <article key={it.id} className="bg-white rounded-2xl overflow-hidden shadow border border-[#E9D8A6] flex flex-col justify-between">
-                        <div>
-                          <img src={it.image} alt={it.name} className="h-44 w-full object-cover" />
-                          <div className="p-4 space-y-1.5">
-                            <span className="text-[11px] font-bold text-[#CA6702]">{it.subCategory}</span>
-                            <h3 className="font-bold text-base text-[#1B4D3E]">{it.name}</h3>
-                            <p className="text-xs text-slate-600 line-clamp-2">{it.description}</p>
-                            <p className="text-[11px] text-slate-500">{it.address}</p>
-                          </div>
-                        </div>
-                        <div className="px-4 pb-4 flex gap-2">
-                          <button type="button" onClick={() => { setSelectedItem(it); setView('detail'); }} className="flex-1 py-2 rounded-xl bg-[#1B4D3E] text-white text-xs font-bold">Detalhes</button>
-                          <button type="button" onClick={() => openMaps(it)} className="px-3 py-2 rounded-xl bg-[#0F4C81] text-white text-xs font-bold" aria-label="Como chegar"><IconSvg name="external" /></button>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
+                  <>
+                    <div className="flex flex-wrap gap-2">
+                      {subCategories.map((sc) => (
+                        <button key={sc} type="button" onClick={() => setSubFilter(sc)} className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border ${subFilter === sc ? 'bg-[#1B4D3E] text-white' : 'bg-white text-slate-700'}`}>
+                          {sc}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                      {categoryItems.map((it, idx) => (
+                        <Fragment key={it.id}>
+                          <article className="bg-white rounded-2xl overflow-hidden shadow border border-[#E9D8A6] flex flex-col justify-between">
+                            <div>
+                              <img src={it.image} alt={it.name} className="h-44 w-full object-cover" />
+                              <div className="p-4 space-y-1.5">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[11px] font-bold text-[#CA6702]">{it.subCategory}</span>
+                                  {it.type === 'place' && (
+                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${it.isPublic ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                                      {it.isPublic ? 'Público' : 'Particular / Autorização'}
+                                    </span>
+                                  )}
+                                </div>
+                                <h3 className="font-bold text-base text-[#1B4D3E]">{it.name}</h3>
+                                <p className="text-xs text-slate-600 line-clamp-2">{it.description}</p>
+                                <p className="text-[11px] text-slate-500">{it.address}</p>
+                              </div>
+                            </div>
+                            <div className="px-4 pb-4 flex gap-2">
+                              <button type="button" onClick={() => { setSelectedItem(it); setView('detail'); }} className="flex-1 py-2 rounded-xl bg-[#1B4D3E] text-white text-xs font-bold">Detalhes</button>
+                              <button type="button" onClick={() => openMaps(it)} className="px-3 py-2 rounded-xl bg-[#0F4C81] text-white text-xs font-bold" aria-label="Como chegar"><IconSvg name="external" /></button>
+                            </div>
+                          </article>
+                          {idx === 2 && (
+                            <div className="sm:col-span-2 lg:col-span-3">
+                              <AdSlot tier="standard" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Anúncio na Categoria" />
+                            </div>
+                          )}
+                        </Fragment>
+                      ))}
+                    </div>
+
+                    {/* Anúncio no rodapé da categoria */}
+                    <AdSlot tier="standard" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Patrocínio Final da Categoria" />
+                  </>
                 )}
               </div>
             )}
@@ -764,6 +981,40 @@
                     )}
                   </div>
                 </div>
+
+                <AdSlot tier="standard" ads={ads} onAdvertiseClick={() => setView('advertise')} label="Anúncio Relacionado" />
+
+                {!selectedItem.detailKind && (
+                  <div className="bg-white rounded-3xl p-6 shadow border border-[#E9D8A6] space-y-4">
+                    <h2 className="text-lg font-extrabold text-[#1B4D3E]">Avaliações dos Usuários</h2>
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const rev = { id: `rev-${Date.now()}`, itemId: selectedItem.id, rating: ratingValue, comment: ratingComment.trim(), date: new Date().toLocaleDateString('pt-BR'), moderated: 'ok' };
+                        setReviews((prev) => [rev, ...prev]);
+                        setRatingComment('');
+                        showToast('Avaliação registrada!');
+                      }}
+                      className="space-y-3"
+                    >
+                      <div className="flex gap-1.5">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <button key={star} type="button" onClick={() => setRatingValue(star)} className={`text-xl ${star <= ratingValue ? 'text-amber-400' : 'text-slate-300'}`}>★</button>
+                        ))}
+                      </div>
+                      <textarea rows={2} value={ratingComment} onChange={(e) => setRatingComment(e.target.value)} placeholder="Deixe um comentário..." className="w-full px-4 py-2.5 rounded-xl border text-sm" />
+                      <button type="submit" className="px-5 py-2.5 rounded-xl bg-[#1B4D3E] text-white text-xs font-bold">Enviar Avaliação</button>
+                    </form>
+                    <div className="space-y-2">
+                      {reviews.filter((r) => r.itemId === selectedItem.id && r.moderated !== 'hidden').map((r) => (
+                        <div key={r.id} className="p-3 rounded-xl bg-slate-50 border text-xs">
+                          <div className="flex justify-between font-bold"><span>{'★'.repeat(r.rating)}</span><span className="text-slate-400">{r.date}</span></div>
+                          {r.comment && <p className="text-slate-700 mt-1">{r.comment}</p>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
@@ -795,24 +1046,55 @@
                   <h1 className="text-2xl font-extrabold text-[#1B4D3E]">Planos de Anúncios</h1>
                   <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {adPlans.map((plan) => (
-                      <div key={plan.id} className="rounded-2xl border p-4 bg-slate-50 space-y-2">
-                        <h2 className="font-extrabold text-base text-[#1B4D3E]">{plan.name}</h2>
-                        <div className="text-2xl font-black text-[#CA6702]">R$ {plan.price30}</div>
-                        <p className="text-xs text-slate-600">{plan.benefits}</p>
+                      <div key={plan.id} className="rounded-2xl border p-4 bg-slate-50 flex flex-col justify-between gap-3">
+                        <div className="space-y-1.5">
+                          <h2 className="font-extrabold text-base text-[#1B4D3E]">{plan.name}</h2>
+                          <div className="text-2xl font-black text-[#CA6702]">R$ {plan.price30}</div>
+                          <div className="text-[11px] text-slate-500">Formato: {plan.format}</div>
+                          <p className="text-xs text-slate-600">{plan.benefits}</p>
+                        </div>
+                        <button type="button" onClick={() => setAdForm((f) => ({ ...f, planId: plan.id }))} className="w-full py-2 rounded-xl bg-[#1B4D3E] text-white text-xs font-bold">Selecionar Plano</button>
                       </div>
                     ))}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const txt = encodeURIComponent('Olá! Gostaria de contratar um anúncio no Descubra Cáceres.');
-                      window.open(`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${txt}`, '_blank', 'noopener,noreferrer');
-                    }}
-                    className="px-5 py-3 rounded-xl bg-[#CA6702] text-white text-xs font-extrabold"
-                  >
-                    Falar com o Administrador no WhatsApp
-                  </button>
                 </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const planObj = adPlans.find((p) => p.id === adForm.planId);
+                    const planName = planObj?.name || 'Plano Comercial';
+                    const isPremium = planName.toLowerCase().includes('premium');
+                    const newAd = {
+                      id: `ad-${Date.now()}`,
+                      title: adForm.title || adForm.company,
+                      company: adForm.company,
+                      contact: adForm.contact,
+                      plan: planName,
+                      placement: isPremium ? 'premium' : 'standard',
+                      mediaType: adForm.mediaType,
+                      format: 'horizontal',
+                      status: 'pending',
+                      startDate: adForm.startDate,
+                      endDate: adForm.endDate || new Date(Date.now() + Number(adForm.days || 30) * 86400000).toISOString().slice(0, 10),
+                      image: adForm.image || 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80',
+                      url: adForm.url
+                    };
+                    setAds((prev) => [newAd, ...prev]);
+                    showToast('Solicitação enviada! Abrindo WhatsApp...');
+                    const txt = encodeURIComponent(`Olá! Quero contratar o ${planName} para ${newAd.company} (${newAd.contact}).`);
+                    window.open(`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${txt}`, '_blank', 'noopener,noreferrer');
+                  }}
+                  className="bg-white rounded-3xl p-6 shadow border border-[#E9D8A6] grid sm:grid-cols-2 gap-4"
+                >
+                  <h2 className="sm:col-span-2 text-lg font-extrabold text-[#1B4D3E]">Solicitar Contratação de Anúncio</h2>
+                  <input required type="text" placeholder="Empresa / Estabelecimento" value={adForm.company} onChange={(e) => setAdForm({ ...adForm, company: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm" />
+                  <input required type="text" placeholder="Contato / WhatsApp" value={adForm.contact} onChange={(e) => setAdForm({ ...adForm, contact: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm" />
+                  <input required type="text" placeholder="Título do anúncio" value={adForm.title} onChange={(e) => setAdForm({ ...adForm, title: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm" />
+                  <input type="url" placeholder="URL da imagem ou vídeo" value={adForm.image} onChange={(e) => setAdForm({ ...adForm, image: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm" />
+                  <input type="url" placeholder="Link externo (opcional)" value={adForm.url} onChange={(e) => setAdForm({ ...adForm, url: e.target.value })} className="sm:col-span-2 px-4 py-2.5 rounded-xl border text-sm" />
+                  <button type="submit" className="sm:col-span-2 py-3 rounded-xl bg-[#CA6702] text-white text-sm font-extrabold">Enviar Solicitação e Ir para o WhatsApp</button>
+                </form>
               </div>
             )}
 
@@ -824,7 +1106,7 @@
                     e.preventDefault();
                     const entry = { id: `biz-${Date.now()}`, ...bizForm, status: 'pending' };
                     setPendingBusinesses((prev) => [entry, ...prev]);
-                    setBizForm({ name: '', owner: '', whatsapp: '', address: '', type: 'food', description: '' });
+                    setBizForm({ name: '', docId: '', owner: '', phone: '', whatsapp: '', address: '', type: 'food', subCategory: 'Restaurantes', description: '' });
                     showToast('Cadastro enviado para análise!');
                   }}
                   className="bg-white rounded-3xl p-6 shadow border border-[#E9D8A6] grid sm:grid-cols-2 gap-4"
@@ -832,6 +1114,13 @@
                   <h1 className="sm:col-span-2 text-2xl font-extrabold text-[#1B4D3E]">Cadastrar Estabelecimento</h1>
                   <input required type="text" placeholder="Nome" value={bizForm.name} onChange={(e) => setBizForm({ ...bizForm, name: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm" />
                   <input required type="text" placeholder="WhatsApp" value={bizForm.whatsapp} onChange={(e) => setBizForm({ ...bizForm, whatsapp: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm" />
+                  <select value={bizForm.type} onChange={(e) => setBizForm({ ...bizForm, type: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm">
+                    <option value="food">Onde Comer e Beber</option>
+                    <option value="stay">Onde Dormir</option>
+                    <option value="service">Serviços e Diversos</option>
+                    <option value="place">Lugares para Visitar</option>
+                  </select>
+                  <input type="text" placeholder="Subcategoria" value={bizForm.subCategory} onChange={(e) => setBizForm({ ...bizForm, subCategory: e.target.value })} className="px-4 py-2.5 rounded-xl border text-sm" />
                   <input required type="text" placeholder="Endereço em Cáceres - MT" value={bizForm.address} onChange={(e) => setBizForm({ ...bizForm, address: e.target.value })} className="sm:col-span-2 px-4 py-2.5 rounded-xl border text-sm" />
                   <textarea rows={3} placeholder="Descrição" value={bizForm.description} onChange={(e) => setBizForm({ ...bizForm, description: e.target.value })} className="sm:col-span-2 px-4 py-2.5 rounded-xl border text-sm" />
                   <button type="submit" className="sm:col-span-2 py-3 rounded-xl bg-[#1B4D3E] text-white text-sm font-extrabold">Enviar Cadastro</button>
@@ -840,7 +1129,7 @@
             )}
 
             {view === 'admin' && (
-              <div className="max-w-5xl mx-auto space-y-6">
+              <div className="max-w-6xl mx-auto space-y-6">
                 {!adminLogged ? (
                   <form
                     onSubmit={(e) => {
@@ -848,6 +1137,7 @@
                       if (adminEmail.trim().toLowerCase() === ADMIN_EMAIL && adminPass === ADMIN_DEFAULT_PASS) {
                         setAdminLogged(true);
                         setAdminError('');
+                        logAdminAction('Login administrativo');
                         showToast('Sessão administrativa iniciada.');
                       } else {
                         setAdminError('Credenciais inválidas.');
@@ -864,13 +1154,31 @@
                 ) : (
                   <div className="space-y-5">
                     <div className="bg-white rounded-3xl p-5 shadow border flex items-center justify-between">
-                      <h1 className="text-xl font-extrabold text-[#1B4D3E]">Administração</h1>
+                      <h1 className="text-xl font-extrabold text-[#1B4D3E]">Administração — Descubra Cáceres</h1>
                       <button type="button" onClick={() => setAdminLogged(false)} className="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5"><IconSvg name="logout" /><span>Sair</span></button>
                     </div>
-                    <div className="flex gap-2">
-                      <button type="button" onClick={() => setAdminTab('catalog')} className={`px-4 py-2 rounded-xl text-xs font-bold ${adminTab === 'catalog' ? 'bg-[#1B4D3E] text-white' : 'bg-white border'}`}>Catálogo ({items.length})</button>
-                      <button type="button" onClick={() => setAdminTab('ads')} className={`px-4 py-2 rounded-xl text-xs font-bold ${adminTab === 'ads' ? 'bg-[#1B4D3E] text-white' : 'bg-white border'}`}>Anúncios ({ads.length})</button>
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        { id: 'overview', label: 'Visão Geral' },
+                        { id: 'catalog', label: `Catálogo (${items.length})` },
+                        { id: 'ads', label: `Anúncios (${ads.length})` },
+                        { id: 'biz', label: `Cadastros (${pendingBusinesses.length})` },
+                        { id: 'logs', label: `Logs (${auditLogs.length})` }
+                      ].map((tab) => (
+                        <button key={tab.id} type="button" onClick={() => setAdminTab(tab.id)} className={`px-4 py-2 rounded-xl text-xs font-bold ${adminTab === tab.id ? 'bg-[#1B4D3E] text-white' : 'bg-white border'}`}>
+                          {tab.label}
+                        </button>
+                      ))}
                     </div>
+
+                    {adminTab === 'overview' && (
+                      <div className="grid sm:grid-cols-4 gap-4">
+                        <div className="bg-white rounded-2xl p-5 shadow border"><div className="text-xs text-slate-500">Itens</div><div className="text-2xl font-black text-[#1B4D3E]">{items.length}</div></div>
+                        <div className="bg-white rounded-2xl p-5 shadow border"><div className="text-xs text-slate-500">Anúncios Ativos</div><div className="text-2xl font-black text-[#CA6702]">{ads.filter(isAdCurrentlyActive).length}</div></div>
+                        <div className="bg-white rounded-2xl p-5 shadow border"><div className="text-xs text-slate-500">Cadastros Pendentes</div><div className="text-2xl font-black text-[#0F4C81]">{pendingBusinesses.filter((b) => b.status === 'pending').length}</div></div>
+                        <div className="bg-white rounded-2xl p-5 shadow border"><div className="text-xs text-slate-500">Avaliações</div><div className="text-2xl font-black text-amber-600">{reviews.length}</div></div>
+                      </div>
+                    )}
 
                     {adminTab === 'catalog' && (
                       <div className="bg-white rounded-3xl p-6 shadow border space-y-4">
@@ -879,38 +1187,38 @@
                             e.preventDefault();
                             const created = {
                               id: `item-${Date.now()}`,
-                              type: newItemType,
-                              subCategory: 'Geral',
-                              name: newItemName,
-                              address: newItemAddress || 'Cáceres, MT',
-                              description: newItemDesc,
-                              image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80'
+                              type: newItemDraft.type,
+                              subCategory: newItemDraft.subCategory || 'Geral',
+                              name: newItemDraft.name,
+                              address: newItemDraft.address || 'Cáceres, MT',
+                              description: newItemDraft.description,
+                              image: newItemDraft.image || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80'
                             };
                             setItems((prev) => [created, ...prev]);
-                            setNewItemName('');
-                            setNewItemAddress('');
-                            setNewItemDesc('');
+                            setNewItemDraft({ type: 'food', subCategory: 'Restaurantes', name: '', address: '', description: '', image: '' });
+                            logAdminAction(`Adicionou item: ${created.name}`);
                             showToast('Item adicionado!');
                           }}
                           className="grid sm:grid-cols-3 gap-3"
                         >
-                          <select value={newItemType} onChange={(e) => setNewItemType(e.target.value)} className="px-3 py-2 rounded-xl border text-xs">
+                          <select value={newItemDraft.type} onChange={(e) => setNewItemDraft({ ...newItemDraft, type: e.target.value })} className="px-3 py-2 rounded-xl border text-xs">
                             <option value="food">Comer e Beber</option>
                             <option value="stay">Onde Dormir</option>
                             <option value="place">Lugares</option>
                             <option value="heritage">Patrimônios</option>
                             <option value="service">Serviços</option>
                           </select>
-                          <input required type="text" placeholder="Nome" value={newItemName} onChange={(e) => setNewItemName(e.target.value)} className="px-3 py-2 rounded-xl border text-xs" />
-                          <input type="text" placeholder="Endereço" value={newItemAddress} onChange={(e) => setNewItemAddress(e.target.value)} className="px-3 py-2 rounded-xl border text-xs" />
-                          <input type="text" placeholder="Descrição" value={newItemDesc} onChange={(e) => setNewItemDesc(e.target.value)} className="sm:col-span-2 px-3 py-2 rounded-xl border text-xs" />
+                          <input required type="text" placeholder="Nome" value={newItemDraft.name} onChange={(e) => setNewItemDraft({ ...newItemDraft, name: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" />
+                          <input type="text" placeholder="Subcategoria" value={newItemDraft.subCategory} onChange={(e) => setNewItemDraft({ ...newItemDraft, subCategory: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" />
+                          <input type="text" placeholder="Endereço" value={newItemDraft.address} onChange={(e) => setNewItemDraft({ ...newItemDraft, address: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" />
+                          <input type="url" placeholder="URL da imagem" value={newItemDraft.image} onChange={(e) => setNewItemDraft({ ...newItemDraft, image: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" />
                           <button type="submit" className="py-2 rounded-xl bg-[#1B4D3E] text-white text-xs font-bold">Adicionar</button>
                         </form>
                         <div className="space-y-2">
                           {items.map((it) => (
                             <div key={it.id} className="p-3 rounded-xl border flex items-center justify-between text-xs">
-                              <span className="font-bold">{it.name} ({it.type})</span>
-                              <button type="button" onClick={() => setItems((prev) => prev.filter((x) => x.id !== it.id))} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
+                              <span className="font-bold">{it.name} ({it.type} • {it.subCategory})</span>
+                              <button type="button" onClick={() => { setItems((prev) => prev.filter((x) => x.id !== it.id)); logAdminAction(`Excluiu item: ${it.name}`); }} className="px-2.5 py-1 rounded-lg bg-red-600 text-white"><IconSvg name="trash" /></button>
                             </div>
                           ))}
                         </div>
@@ -922,37 +1230,39 @@
                         <form
                           onSubmit={(e) => {
                             e.preventDefault();
-                            const isPremium = newAdPlan.toLowerCase().includes('premium');
+                            const isPremium = newAdDraft.plan.toLowerCase().includes('premium');
                             const created = {
                               id: `ad-${Date.now()}`,
-                              title: newAdTitle,
-                              plan: newAdPlan,
+                              title: newAdDraft.title,
+                              plan: newAdDraft.plan,
                               placement: isPremium ? 'premium' : 'standard',
+                              mediaType: newAdDraft.mediaType,
                               format: 'horizontal',
                               status: 'active',
-                              startDate: '2026-01-01',
-                              endDate: '2026-12-31',
-                              image: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80',
-                              url: newAdUrl
+                              startDate: newAdDraft.startDate,
+                              endDate: newAdDraft.endDate || '2026-12-31',
+                              image: newAdDraft.image || 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80',
+                              url: newAdDraft.url
                             };
                             setAds((prev) => [created, ...prev]);
-                            setNewAdTitle('');
-                            setNewAdUrl('');
-                            showToast('Anúncio criado!');
+                            setNewAdDraft({ title: '', plan: 'Plano Premium', mediaType: 'image', image: '', url: '', startDate: new Date().toISOString().slice(0, 10), endDate: '', status: 'active' });
+                            logAdminAction(`Criou anúncio: ${created.title}`);
+                            showToast('Anúncio inserido!');
                           }}
-                          className="grid sm:grid-cols-4 gap-3"
+                          className="grid sm:grid-cols-3 gap-3"
                         >
-                          <input required type="text" placeholder="Título do anúncio" value={newAdTitle} onChange={(e) => setNewAdTitle(e.target.value)} className="px-3 py-2 rounded-xl border text-xs" />
-                          <select value={newAdPlan} onChange={(e) => setNewAdPlan(e.target.value)} className="px-3 py-2 rounded-xl border text-xs">
+                          <input required type="text" placeholder="Título do anúncio" value={newAdDraft.title} onChange={(e) => setNewAdDraft({ ...newAdDraft, title: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" />
+                          <select value={newAdDraft.plan} onChange={(e) => setNewAdDraft({ ...newAdDraft, plan: e.target.value })} className="px-3 py-2 rounded-xl border text-xs">
                             {adPlans.map((p) => <option key={p.id} value={p.name}>{p.name}</option>)}
                           </select>
-                          <input type="url" placeholder="Link externo (opcional)" value={newAdUrl} onChange={(e) => setNewAdUrl(e.target.value)} className="px-3 py-2 rounded-xl border text-xs" />
-                          <button type="submit" className="py-2 rounded-xl bg-[#CA6702] text-white text-xs font-bold">Inserir</button>
+                          <input type="url" placeholder="URL da imagem ou vídeo" value={newAdDraft.image} onChange={(e) => setNewAdDraft({ ...newAdDraft, image: e.target.value })} className="px-3 py-2 rounded-xl border text-xs" />
+                          <input type="url" placeholder="Link externo (opcional)" value={newAdDraft.url} onChange={(e) => setNewAdDraft({ ...newAdDraft, url: e.target.value })} className="sm:col-span-2 px-3 py-2 rounded-xl border text-xs" />
+                          <button type="submit" className="py-2 rounded-xl bg-[#CA6702] text-white text-xs font-bold">Inserir Anúncio</button>
                         </form>
                         <div className="space-y-2">
                           {ads.map((a) => (
                             <div key={a.id} className="p-3 rounded-xl border flex items-center justify-between text-xs">
-                              <span className="font-bold">{a.title} • {a.plan} • {a.status}</span>
+                              <span className="font-bold">{a.title} • {a.plan} • {isAdCurrentlyActive(a) ? 'active' : a.status}</span>
                               <div className="flex gap-2">
                                 <button type="button" onClick={() => setAds((prev) => prev.map((x) => x.id === a.id ? { ...x, status: x.status === 'active' ? 'suspended' : 'active' } : x))} className="px-2.5 py-1 rounded-lg bg-[#1B4D3E] text-white font-bold">
                                   {a.status === 'active' ? 'Suspender' : 'Ativar'}
@@ -962,6 +1272,40 @@
                             </div>
                           ))}
                         </div>
+                      </div>
+                    )}
+
+                    {adminTab === 'biz' && (
+                      <div className="bg-white rounded-3xl p-6 shadow border space-y-3">
+                        {pendingBusinesses.length === 0 && <p className="text-xs text-slate-500">Nenhum cadastro pendente.</p>}
+                        {pendingBusinesses.map((b) => (
+                          <div key={b.id} className="p-3 rounded-xl border flex items-center justify-between text-xs">
+                            <div><strong>{b.name}</strong> • {b.address} • {b.status}</div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setItems((prev) => [{ id: `item-${Date.now()}`, type: b.type || 'food', subCategory: b.subCategory || 'Geral', name: b.name, address: b.address, description: b.description || '', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80' }, ...prev]);
+                                setPendingBusinesses((prev) => prev.map((x) => x.id === b.id ? { ...x, status: 'approved' } : x));
+                                showToast('Aprovado!');
+                              }}
+                              className="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold inline-flex items-center gap-1"
+                            >
+                              <IconSvg name="check" /><span>Aprovar</span>
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {adminTab === 'logs' && (
+                      <div className="bg-white rounded-3xl p-6 shadow border space-y-2">
+                        {auditLogs.length === 0 && <p className="text-xs text-slate-500">Sem logs.</p>}
+                        {auditLogs.map((l) => (
+                          <div key={l.id} className="p-3 rounded-xl bg-slate-50 border text-xs flex justify-between">
+                            <span><strong>{l.actor}:</strong> {l.action}</span>
+                            <span className="text-slate-400">{l.date}</span>
+                          </div>
+                        ))}
                       </div>
                     )}
                   </div>
