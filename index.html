@@ -27,13 +27,20 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    /* Padroniza todas as barras de anúncio pela altura do primeiro anúncio da tela inicial */
+    .ad-bar-slot {
+      width: 100%;
+      height: var(--first-ad-bar-height, 112px);
+      min-height: 96px;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body>
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useEffect, useMemo, useState, Fragment } = React;
+    const { useEffect, useMemo, useRef, useState, Fragment } = React;
 
     // =========================================================================
     // CONSTANTES E CONFIGURAÇÃO INICIAL
@@ -528,8 +535,16 @@
       </div>
     );
 
-    const AdSlot = ({ placementId, tier = 'standard', ads = [], onAdvertiseClick, label = 'Espaço Publicitário' }) => {
+    const AdSlot = ({
+      placementId,
+      tier = 'standard',
+      ads = [],
+      onAdvertiseClick,
+      label = 'Espaço Publicitário',
+      isFirstBar = false
+    }) => {
       const [slideIdx, setSlideIdx] = useState(0);
+      const barRef = useRef(null);
       const slotMeta = AD_PLACEMENTS.find((p) => p.id === placementId);
       const maxSlots = slotMeta?.maxSlots || 3;
 
@@ -552,13 +567,34 @@
         return () => clearInterval(timer);
       }, [carouselAds.length]);
 
+      // Mede a altura do primeiro anúncio da tela inicial e aplica em todas as barras
+      useEffect(() => {
+        if (!isFirstBar || !barRef.current) return;
+        const el = barRef.current;
+        const root = el.closest('[data-ad-bar-scope="true"]') || document.documentElement;
+
+        const syncHeight = () => {
+          const rect = el.getBoundingClientRect();
+          if (rect.height > 0) {
+            root.style.setProperty('--first-ad-bar-height', `${Math.round(rect.height)}px`);
+          }
+        };
+
+        syncHeight();
+        const observer = new ResizeObserver(syncHeight);
+        observer.observe(el);
+        return () => observer.disconnect();
+      }, [isFirstBar, carouselAds.length]);
+
       const activeAd = carouselAds[slideIdx % Math.max(carouselAds.length, 1)];
       if (!activeAd) {
         return (
           <button
+            ref={isFirstBar ? barRef : null}
+            data-first-ad-bar={isFirstBar ? 'true' : undefined}
             type="button"
             onClick={() => onAdvertiseClick?.(placementId)}
-            className="my-4 w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border border-dashed border-[#E9D8A6] bg-[#1B4D3E]/5 text-xs text-slate-700 hover:bg-[#1B4D3E]/10"
+            className="ad-bar-slot my-4 flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border border-dashed border-[#E9D8A6] bg-[#1B4D3E]/5 text-xs text-slate-700 hover:bg-[#1B4D3E]/10"
           >
             <span className="truncate font-medium">{label} livre (0/{maxSlots} vagas ocupadas)</span>
             <span className="shrink-0 font-bold text-[#CA6702]">Anuncie aqui →</span>
@@ -567,10 +603,11 @@
       }
 
       const mediaKind = inferMediaType(activeAd.image, activeAd.mediaType);
-      const heightClass = tier === 'premium' ? 'h-28 sm:h-36' : 'h-24 sm:h-28';
 
       return (
         <div
+          ref={isFirstBar ? barRef : null}
+          data-first-ad-bar={isFirstBar ? 'true' : undefined}
           onClick={() => {
             if (activeAd.url) {
               const target = /^https?:\/\//i.test(activeAd.url.trim()) ? activeAd.url.trim() : `https://${activeAd.url.trim()}`;
@@ -585,9 +622,9 @@
             if (e.key === 'Enter' || e.key === ' ') onAdvertiseClick?.(placementId);
           }}
           aria-label={activeAd.title}
-          className={`my-4 w-full relative rounded-2xl overflow-hidden shadow-md border ${
+          className={`ad-bar-slot my-4 relative rounded-2xl shadow-md border ${
             tier === 'premium' ? 'border-[#CA6702] ring-2 ring-[#E9D8A6]/70' : 'border-[#E9D8A6]'
-          } group ${heightClass} cursor-pointer`}
+          } group cursor-pointer`}
         >
           {mediaKind === 'video' ? (
             <video src={activeAd.image} autoPlay muted loop playsInline className="w-full h-full object-cover brightness-75 group-hover:scale-105 transition duration-500" />
@@ -597,7 +634,6 @@
           <div className="absolute inset-0 bg-gradient-to-r from-[#1B4D3E]/90 via-[#1B4D3E]/60 to-black/25 flex items-center justify-between px-4 sm:px-6 text-white gap-3">
             <div className="min-w-0">
               <h4 className="font-bold text-sm sm:text-base truncate">{activeAd.title}</h4>
-              {activeAd.endDate && <span className="text-[10px] text-[#E9D8A6]">Válido até {activeAd.endDate}</span>}
             </div>
             {carouselAds.length > 1 && (
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/40 shrink-0">
@@ -823,6 +859,7 @@
 
       return (
         <div
+          data-ad-bar-scope="true"
           className={`min-h-screen relative flex flex-col ${highContrast ? 'bg-black text-yellow-200' : 'text-slate-900'} ${dyslexiaFont ? 'tracking-wide leading-relaxed' : ''}`}
           style={{ fontSize: `${fontScale}%` }}
         >
@@ -921,7 +958,7 @@
                   ))}
                 </section>
 
-                <AdSlot placementId="home_premium" tier="premium" ads={ads} onAdvertiseClick={goToAdvertiseSlot} label="Home — Banner Premium Principal" />
+                <AdSlot isFirstBar placementId="home_premium" tier="premium" ads={ads} onAdvertiseClick={goToAdvertiseSlot} label="Home — Banner Premium Principal" />
 
                 <section className="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border border-[#E9D8A6] space-y-4">
                   <div className="flex items-center justify-between">
@@ -1734,7 +1771,7 @@
                                     <input type="text" value={editingPlanDraft.benefits || ''} onChange={(e) => setEditingPlanDraft({ ...editingPlanDraft, benefits: e.target.value })} className="px-2 py-1.5 rounded-lg border" />
                                     <div className="flex gap-1">
                                       <button type="button" onClick={() => { setAdPlans((prev) => prev.map((x) => (x.id === pl.id ? editingPlanDraft : x))); setEditingPlanId(null); showToast('Plano atualizado!'); }} className="px-2.5 py-1 rounded-lg bg-[#1B4D3E] text-white font-bold">Salvar</button>
-                                      <button type="button" onClick={() => setEditingPlanId(null)} className="px-2 py-1 rounded-lg border font-bold">X</button>
+                                      <button type="button" onClick={() => setEditingPlanId(null)} className="px-2.5 py-1 rounded-lg border font-bold">X</button>
                                     </div>
                                   </div>
                                 ) : (
