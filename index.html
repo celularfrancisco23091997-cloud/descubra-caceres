@@ -30,8 +30,8 @@
     /* Padroniza todas as barras de anúncio pela altura do primeiro anúncio da tela inicial */
     .ad-bar-slot {
       width: 100%;
-      height: var(--first-ad-bar-height, 112px);
-      min-height: 96px;
+      height: var(--first-ad-bar-height, 140px);
+      min-height: 128px;
       overflow: hidden;
     }
   </style>
@@ -499,9 +499,14 @@
           {value && (
             <div className="flex items-center gap-2 pt-1">
               {value.startsWith('data:video') || /\.(mp4|webm|ogg)$/i.test(value) ? (
-                <video src={value} muted playsInline className="h-12 w-20 object-cover rounded-lg border" />
+                <video src={value} muted playsInline className="h-12 w-20 object-contain bg-[#1B4D3E] rounded-lg border" />
               ) : (
-                <img src={value} alt="Prévia" className="h-12 w-20 object-cover rounded-lg border" />
+                <img
+                  src={value}
+                  alt="Prévia"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  className="h-12 w-20 object-contain bg-[#1B4D3E] rounded-lg border"
+                />
               )}
               <button type="button" onClick={() => onChange('')} className="text-[11px] text-red-600 font-bold hover:underline">
                 Limpar mídia
@@ -544,6 +549,7 @@
       isFirstBar = false
     }) => {
       const [slideIdx, setSlideIdx] = useState(0);
+      const [mediaError, setMediaError] = useState(false);
       const barRef = useRef(null);
       const slotMeta = AD_PLACEMENTS.find((p) => p.id === placementId);
       const maxSlots = slotMeta?.maxSlots || 3;
@@ -559,11 +565,15 @@
 
       useEffect(() => {
         setSlideIdx(0);
+        setMediaError(false);
       }, [carouselAds.length]);
 
       useEffect(() => {
         if (carouselAds.length <= 1) return;
-        const timer = setInterval(() => setSlideIdx((prev) => (prev + 1) % carouselAds.length), 5000);
+        const timer = setInterval(() => {
+          setSlideIdx((prev) => (prev + 1) % carouselAds.length);
+          setMediaError(false);
+        }, 5000);
         return () => clearInterval(timer);
       }, [carouselAds.length]);
 
@@ -622,25 +632,39 @@
             if (e.key === 'Enter' || e.key === ' ') onAdvertiseClick?.(placementId);
           }}
           aria-label={activeAd.title}
-          className={`ad-bar-slot my-4 relative rounded-2xl shadow-md border ${
+          className={`ad-bar-slot my-4 relative rounded-2xl shadow-md border bg-[#1B4D3E] ${
             tier === 'premium' ? 'border-[#CA6702] ring-2 ring-[#E9D8A6]/70' : 'border-[#E9D8A6]'
           } group cursor-pointer`}
         >
-          {mediaKind === 'video' ? (
-            <video src={activeAd.image} autoPlay muted loop playsInline className="w-full h-full object-cover brightness-75 group-hover:scale-105 transition duration-500" />
+          {!mediaError && activeAd.image ? (
+            mediaKind === 'video' ? (
+              <video
+                src={activeAd.image}
+                autoPlay
+                muted
+                loop
+                playsInline
+                onError={() => setMediaError(true)}
+                className="w-full h-full object-contain bg-[#1B4D3E] group-hover:scale-[1.02] transition duration-500"
+              />
+            ) : (
+              <img
+                src={activeAd.image}
+                alt={activeAd.title}
+                onError={() => setMediaError(true)}
+                className="w-full h-full object-contain bg-[#1B4D3E] group-hover:scale-[1.02] transition duration-500"
+              />
+            )
           ) : (
-            <img src={activeAd.image} alt={activeAd.title} className="w-full h-full object-cover brightness-75 group-hover:scale-105 transition duration-500" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1B4D3E]/90 via-[#1B4D3E]/60 to-black/25 flex items-center justify-between px-4 sm:px-6 text-white gap-3">
-            <div className="min-w-0">
-              <h4 className="font-bold text-sm sm:text-base truncate">{activeAd.title}</h4>
+            <div className="w-full h-full flex items-center justify-center px-4 text-white font-bold text-sm sm:text-base">
+              {activeAd.title}
             </div>
-            {carouselAds.length > 1 && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/40 shrink-0">
-                {(slideIdx % carouselAds.length) + 1}/{carouselAds.length}
-              </span>
-            )}
-          </div>
+          )}
+          {carouselAds.length > 1 && (
+            <span className="absolute top-2.5 right-3 text-[10px] px-2 py-0.5 rounded-full bg-black/55 text-white">
+              {(slideIdx % carouselAds.length) + 1}/{carouselAds.length}
+            </span>
+          )}
         </div>
       );
     };
@@ -1850,7 +1874,7 @@
                                 <div key={a.id} className="p-3 rounded-xl border space-y-2">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <div className="flex items-center gap-3 min-w-0">
-                                      {a.image && <img src={a.image} alt={a.title} className="h-10 w-14 object-cover rounded-lg shrink-0" />}
+                                      {a.image && <img src={a.image} alt={a.title} className="h-10 w-14 object-contain bg-[#1B4D3E] rounded-lg shrink-0" />}
                                       <div className="min-w-0">
                                         <div className="font-bold truncate">{a.title}</div>
                                         <div className="text-[11px] text-slate-500">
@@ -1977,3 +2001,4 @@
   </script>
 </body>
 </html>
+```[cite: 7]
